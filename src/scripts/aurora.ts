@@ -1,6 +1,3 @@
-import { motionToggleEvent } from './events';
-import { isMotionPaused } from './motion-toggle';
-
 const vertexSource = `
 attribute vec2 position;
 
@@ -82,6 +79,7 @@ void main() {
 const renderScale = 0.5;
 const frameInterval = 1000 / 30;
 const restingTime = 18;
+const settleTime = restingTime + 4;
 
 function compileShader(gl: WebGLRenderingContext, type: number, source: string) {
   const shader = gl.createShader(type);
@@ -169,11 +167,12 @@ export async function startAurora(canvas: HTMLCanvasElement) {
   const step = (now: number) => {
     frame = requestAnimationFrame(step);
     if (lastFrameAt && now - lastFrameAt < frameInterval) return;
-    clock += lastFrameAt ? Math.min(now - lastFrameAt, 100) / 1000 : 0;
+    if (lastFrameAt) clock = Math.min(settleTime, clock + Math.min(now - lastFrameAt, 100) / 1000);
     lastFrameAt = now;
     pointer.x += (pointer.targetX - pointer.x) * 0.05;
     pointer.y += (pointer.targetY - pointer.y) * 0.05;
     draw(clock);
+    if (clock === settleTime && Math.hypot(pointer.targetX - pointer.x, pointer.targetY - pointer.y) < 0.001) pause();
   };
 
   const pause = () => {
@@ -184,17 +183,19 @@ export async function startAurora(canvas: HTMLCanvasElement) {
 
   const play = () => {
     pause();
-    if (reducedMotion.matches || isMotionPaused()) {
-      draw(reducedMotion.matches ? restingTime : clock);
+    if (contextLost) return;
+    if (reducedMotion.matches) {
+      draw(restingTime);
       return;
     }
     if (onScreen && !document.hidden) frame = requestAnimationFrame(step);
   };
 
   const onPointerMove = (event: PointerEvent) => {
-    if (!finePointer.matches) return;
+    if (!finePointer.matches || reducedMotion.matches || !onScreen) return;
     pointer.targetX = event.clientX / window.innerWidth;
     pointer.targetY = 1 - event.clientY / window.innerHeight;
+    if (!frame) play();
   };
 
   const onContextLost = (event: Event) => {
@@ -220,7 +221,6 @@ export async function startAurora(canvas: HTMLCanvasElement) {
   sizeObserver.observe(canvas);
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   document.addEventListener('visibilitychange', play);
-  document.addEventListener(motionToggleEvent, play);
   reducedMotion.addEventListener('change', play);
   canvas.addEventListener('webglcontextlost', onContextLost);
 }

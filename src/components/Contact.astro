@@ -1,7 +1,6 @@
 ---
 import ContactButton from './ContactButton.astro';
 import Icon from './Icon.astro';
-import SectionEyebrow from './SectionEyebrow.astro';
 import { contacts, profile } from '../data/profile';
 import { getSection } from '../data/sections';
 
@@ -10,32 +9,28 @@ const section = getSection('contact');
 
 <section
   id={section.id}
-  class="relative isolate overflow-hidden py-32 sm:py-44"
+  class="relative isolate overflow-hidden py-16 sm:py-24"
   aria-labelledby={section.titleId}
   tabindex="-1"
 >
   <div class="contact-glow" aria-hidden="true" data-parallax="0.25"></div>
-  <div class="shell">
-    <SectionEyebrow section={section} />
-    <h2 id={section.titleId} class="contact-title mt-8 font-display" data-reveal data-proximity>{section.title}</h2>
-    <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
-      <p class="max-w-xl text-lg leading-relaxed text-ink-muted sm:text-xl lg:col-span-6" data-reveal>
-        {section.intro}
+  <div class="shell flex flex-wrap items-center justify-between gap-7">
+    <div>
+      <h2 id={section.titleId} class="section-title font-display" data-proximity>{section.title}</h2>
+      <p class="mt-4 flex flex-wrap items-center gap-x-2 text-base text-ink-muted">
+        <Icon name="pin" class="size-4 text-teal" />{profile.city}, {profile.country}
+        <span data-local-clock data-time-zone={profile.timeZone} hidden>· <time data-local-time></time> local time</span
+        >
       </p>
-      <ul class="flex flex-wrap gap-3 lg:col-span-6 lg:justify-end" data-reveal>
-        {
-          contacts.map((contact, index) => (
-            <li>
-              <ContactButton contact={contact} primary={index === 0} magnetic arrow />
-            </li>
-          ))
-        }
-      </ul>
     </div>
-    <p class="mt-16 flex flex-wrap items-center gap-x-3 gap-y-1 label-mono" data-reveal>
-      <Icon name="pin" class="size-4 text-coral" />
-      {profile.city}, {profile.country}
-      <span data-local-clock data-time-zone={profile.timeZone} hidden>· <time data-local-time></time> local time</span>
-    </p>
+    <ul class="flex flex-wrap gap-3">
+      {
+        contacts.map((contact, index) => (
+          <li>
+            <ContactButton contact={contact} primary={index === 0} arrow />
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>

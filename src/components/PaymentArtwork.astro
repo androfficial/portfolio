@@ -1,0 +1,106 @@
+<svg class="payment-art" viewBox="0 0 540 265" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="cash-paper" x1="0" x2="295" y1="0" y2="135" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#aef6dd"></stop><stop offset=".52" stop-color="#43d6bd"></stop><stop
+        offset="1"
+        stop-color="#157e83"></stop>
+    </linearGradient>
+    <linearGradient id="card-plastic" x1="0" y1="180" x2="246" y2="8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86307f"></stop><stop offset=".5" stop-color="#ed5144"></stop><stop
+        offset=".84"
+        stop-color="#ff8768"></stop><stop offset="1" stop-color="#ffb67e"></stop>
+    </linearGradient>
+    <linearGradient id="chip-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fcf2b4"></stop><stop offset=".56" stop-color="#c99046"></stop><stop
+        offset="1"
+        stop-color="#fffaca"></stop>
+    </linearGradient>
+    <clipPath id="card-boundary"><rect width="289" height="180" rx="17"></rect></clipPath>
+    <clipPath id="note-boundary"><rect x="8" y="8" width="286" height="130" rx="3"></rect></clipPath>
+  </defs>
+  <g class="cash-note">
+    <rect width="302" height="146" rx="5" fill="url(#cash-paper)" stroke="#cdfff4" stroke-width="1"></rect>
+    <g clip-path="url(#note-boundary)" stroke="#066764" stroke-width=".8">
+      {
+        Array.from({ length: 32 }, (_, i) => (
+          <path
+            opacity=".33"
+            d={`M-5 ${24 + i * 3.8} Q52 ${-24 + i * 7} 112 ${32 + i * 2} T245 ${20 + i * 5} T320 ${i * 6}`}
+          />
+        ))
+      }
+      <g transform="translate(61 73)">
+        {
+          Array.from({ length: 34 }, (_, i) => (
+            <ellipse rx="48" ry="28" transform={`rotate(${i * 5.3})`} stroke-width=".65" opacity=".74" />
+          ))
+        }
+        <circle r="25" fill="#82e5cb" stroke-width="2"></circle>
+        <path d="M-7-9Q-1-16 6-11T0 0T-6 11Q0 16 7 9M-12-2H12M-12 3H12" stroke-width="3.3" stroke-linecap="round"
+        ></path>
+      </g>
+    </g>
+    <rect x="7" y="7" width="288" height="132" rx="2.5" stroke="#126c68" opacity=".8"></rect>
+    <path d="M10 31V10H31M10 115V136H31" stroke="#126c68" stroke-width="3"></path>
+    <rect x="132" y="1" width="11" height="144" fill="#c2f4d8" opacity=".66"></rect>
+    <rect x="147" y="1" width="2" height="144" fill="#15504e" opacity=".4"></rect>
+  </g>
+  <g class="bank-card">
+    <g clip-path="url(#card-boundary)">
+      <rect width="289" height="180" fill="url(#card-plastic)"></rect>
+      {
+        Array.from({ length: 33 }, (_, i) => (
+          <path
+            stroke="#fff0c5"
+            opacity=".39"
+            stroke-width=".85"
+            d={`M${-35 + i * 8} 195 C${94 + i * 4} 124 ${105 + i * 2} ${118 - i * 4} 310 ${68 + i * 3}`}
+          />
+        ))
+      }
+      <path d="M219 0H289V180H103Z" fill="#ffead2" opacity=".09"></path>
+      <g transform="translate(207 26)">
+        <rect width="46" height="35" rx="7" fill="url(#chip-metal)" stroke="#925d3e" stroke-width=".7"></rect>
+        <path
+          d="M0 11H13L17 6H29L33 11H46M0 24H13L17 29H29L33 24H46M13 11V24M33 11V24M21 0V6M25 29V35M0 17H13M33 17H46"
+          stroke="#855b3c"
+          stroke-width=".85"></path>
+      </g>
+      <path
+        d="M261 37Q265 43 261 49M265 34Q271 43 265 52M269 31Q277 43 269 55"
+        stroke="#fff7e5"
+        stroke-width="2"
+        stroke-linecap="round"></path>
+      <rect x=".8" y=".8" width="287.4" height="178.4" rx="16" stroke="#ffe4cd" opacity=".52" stroke-width="1.5"></rect>
+    </g>
+  </g>
+</svg>
+
+<style>
+  .payment-art {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    overflow: visible;
+    pointer-events: none;
+    filter: drop-shadow(0 12px 14px rgb(4 11 22 / 32%));
+  }
+  .cash-note {
+    transform: translate(3px, 96px) rotate(-17deg);
+  }
+  .bank-card {
+    transform: translate(266px, 7px) rotate(16deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cash-note,
+    .bank-card {
+      transition: transform 300ms var(--ease-out-expo);
+    }
+    :global(.payment-example:focus-within) .cash-note {
+      transform: translate(-3px, 94px) rotate(-19deg);
+    }
+    :global(.payment-example:focus-within) .bank-card {
+      transform: translate(273px, 2px) rotate(17deg);
+    }
+  }
+</style>

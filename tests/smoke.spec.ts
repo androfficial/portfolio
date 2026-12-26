@@ -51,20 +51,6 @@ test('lands case studies right below the header like sections', async ({ page })
   expect(top).toBeLessThanOrEqual(113);
 });
 
-test('remembers the paused animations choice', async ({ page }) => {
-  await page.goto('./');
-  const toggle = page.locator('[data-motion-toggle]');
-  await expect(toggle).toHaveAccessibleName('Pause animations');
-
-  await toggle.click();
-  await expect(page.locator('html')).toHaveAttribute('data-motion', 'paused');
-  await expect(toggle).toHaveAccessibleName('Play animations');
-
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-motion', 'paused');
-  await expect(toggle).toHaveAccessibleName('Play animations');
-});
-
 test('tracks scroll progress without restyling the root element', async ({ page }) => {
   await page.goto('./');
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2));

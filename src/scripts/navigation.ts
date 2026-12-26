@@ -1,13 +1,9 @@
 import { menuCloseEvent } from './events';
 import { scrollToTarget } from './scroll-state';
 
-const headerHideOffset = 0.6;
-const scrollDelta = 4;
-
 export function setupNavigation() {
   setupAnchorLinks();
   setupScrollState();
-  setupActiveSection();
 }
 
 function setupAnchorLinks() {
@@ -25,18 +21,18 @@ function setupAnchorLinks() {
     event.preventDefault();
     document.dispatchEvent(new Event(menuCloseEvent));
     const url = id === 'top' ? `${window.location.pathname}${window.location.search}` : `#${id}`;
-    window.history.replaceState(null, '', url);
+    if (window.location.hash !== (id === 'top' ? '' : link.hash)) window.history.pushState(null, '', url);
     scrollToTarget(target, () => target.focus({ preventScroll: true }));
   });
 }
 
 function setupScrollState() {
+  const updateActiveSection = setupActiveSection();
   const root = document.documentElement;
   const header = document.querySelector<HTMLElement>('[data-header]');
   const backToTop = document.querySelector<HTMLElement>('[data-back-to-top]');
   const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
   const progressTargets = [progressBar, backToTop].filter((element): element is HTMLElement => element !== null);
-  let lastY = window.scrollY;
   let frame = 0;
 
   const update = () => {
@@ -45,17 +41,11 @@ function setupScrollState() {
     const viewport = window.innerHeight;
     const scrollable = root.scrollHeight - viewport;
     const progress = scrollable > 0 ? Math.min(1, y / scrollable).toFixed(4) : '0';
+    updateActiveSection(viewport, y >= scrollable - 1);
     for (const element of progressTargets) element.style.setProperty('--progress', progress);
 
-    if (header) {
-      header.dataset.scrolled = String(y > 24);
-      const pinned = root.dataset.menuOpen === 'true' || header.contains(document.activeElement);
-      if (pinned || y < viewport * headerHideOffset || y < lastY - scrollDelta) header.dataset.hidden = 'false';
-      else if (y > lastY + scrollDelta) header.dataset.hidden = 'true';
-    }
-
-    if (backToTop) backToTop.dataset.visible = String(y > viewport);
-    lastY = y;
+    if (header) header.dataset.scrolled = String(y > 24);
+    if (backToTop) backToTop.dataset.visible = String(y > viewport && y < scrollable - 96);
   };
 
   const schedule = () => {
@@ -64,9 +54,7 @@ function setupScrollState() {
 
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
-  header?.addEventListener('focusin', () => {
-    header.dataset.hidden = 'false';
-  });
+  new ResizeObserver(schedule).observe(document.body);
   update();
 }
 
@@ -77,10 +65,10 @@ function setupActiveSection() {
   }
 
   const indicator = document.querySelector<HTMLElement>('[data-nav-indicator]');
-  const sections = ['top', ...links.keys()]
+  const sections = [...links.keys()]
+    .reverse()
     .map((id) => document.getElementById(id))
     .filter((section): section is HTMLElement => section !== null);
-  if (sections.length === 0) return;
 
   let activeId = '';
 
@@ -97,17 +85,16 @@ function setupActiveSection() {
     indicator.style.setProperty('--indicator-width', `${activeLink.offsetWidth}px`);
   };
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) activeId = entry.target.id;
-      }
-      render();
-    },
-    { rootMargin: '-45% 0px -54% 0px' },
-  );
-
-  for (const section of sections) observer.observe(section);
   window.addEventListener('resize', render);
   document.fonts?.ready.then(render);
+
+  return (height: number, atEnd: boolean) => {
+    const current = atEnd
+      ? sections[0]
+      : sections.find((section) => section.getBoundingClientRect().top <= height * 0.4);
+    const id = current?.id ?? '';
+    if (activeId === id) return;
+    activeId = id;
+    render();
+  };
 }

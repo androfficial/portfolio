@@ -8,8 +8,8 @@ const { label } = Astro.props;
 const modules = [
   { name: 'CHECKOUT', side: 'left', y: 130 },
   { name: 'PAYMENTS', side: 'left', y: 280 },
-  { name: 'LOYALTY & CRM', side: 'left', y: 430 },
-  { name: 'FISCALIZATION', side: 'right', y: 130 },
+  { name: 'LOYALTY', side: 'left', y: 430 },
+  { name: 'FISCAL DATA', side: 'right', y: 130 },
   { name: 'INVENTORY', side: 'right', y: 280 },
   { name: 'DOCUMENTS', side: 'right', y: 430 },
 ] as const;
@@ -150,19 +150,19 @@ const barcode = [
         {modules
           .filter((module) => module.side === side)
           .map((module, index) => {
-            const x = side === 'left' ? 20 : 368;
+            const x = side === 'left' ? 4 : 368;
             const order = modules.indexOf(module);
             return (
               <g data-enter={side === 'left' ? 'slide' : 'slide-back'} data-enter-at={0.7 + index * 0.08}>
-                <rect class="v-node" x={x} y={module.y} width="132" height="40" rx="20" />
+                <rect class="v-node" x={x} y={module.y} width="148" height="40" rx="20" />
                 <circle
                   class="pulse-node fill-teal"
                   cx={x + 18}
                   cy={module.y + 20}
                   r="3.5"
-                  style={`animation-delay: -${order}s`}
+                  style={`animation-delay: ${0.55 + order * 0.18}s`}
                 />
-                <text class="v-label" x={x + 30} y={module.y + 24}>
+                <text class="v-label" x={x + 82} y={module.y + 25} text-anchor="middle">
                   {module.name}
                 </text>
               </g>

@@ -9,48 +9,42 @@ const section = getSection('projects');
 const github = findContact('github');
 ---
 
-<section id={section.id} class="py-20 sm:py-28" aria-labelledby={section.titleId} tabindex="-1">
-  <div class="shell" id="strengths">
+<section id={section.id} class="shell mt-20 sm:mt-28" aria-labelledby={section.titleId} tabindex="-1">
+  <div id="strengths">
     <SectionHeading section={section} />
-    <ul class="mt-14 divide-y divide-line-strong border-y border-line-strong">
+    <ul class="mt-6 divide-y divide-line sm:mt-10">
       {
         samples.map((project) => (
-          <li class="grid gap-5 py-9 lg:grid-cols-12 lg:items-center lg:gap-8" data-reveal>
-            <div class="lg:col-span-4">
-              <h3 class="font-display text-xl font-medium tracking-tight sm:text-2xl">{project.name}</h3>
-              <p class="mt-2 text-sm font-semibold text-teal">{project.stack}</p>
+          <li class="grid items-center gap-3 py-6 lg:grid-cols-[1fr_1.45fr_0.8fr] lg:gap-8">
+            <div>
+              <h3 class="text-xl font-extrabold tracking-tight sm:text-2xl">
+                <a class="inline-flex items-center gap-1.5 hover:text-teal" href={`${github.href}/${project.repo}`}>
+                  {project.name}
+                  <Icon name="arrow-up-right" class="size-4 text-ink-muted" />
+                  <span class="sr-only"> repository on GitHub</span>
+                </a>
+              </h3>
+              <p class="mt-1 text-sm font-semibold text-ink-muted">{project.stack}</p>
             </div>
-            <p class="max-w-prose leading-relaxed text-ink-muted lg:col-span-5">{project.feature}</p>
-            <div class="flex flex-wrap items-center gap-5 lg:col-span-3 lg:justify-end">
+            <p class="max-w-prose text-base leading-relaxed text-ink-muted">{project.feature}</p>
+            <div class="flex flex-wrap items-center gap-x-6 text-base font-bold lg:justify-end">
               {project.demo && (
-                <a
-                  class="link-sweep inline-flex items-center gap-1 font-semibold"
-                  href={project.demo}
-                  aria-label={`Open ${project.name} demo`}
-                >
-                  Try it <Icon name="arrow-up-right" class="size-4" />
+                <a class="link-sweep inline-flex min-h-11 items-center gap-1" href={project.demo}>
+                  Live demo<span class="sr-only"> for {project.name}</span>
+                  <Icon name="arrow-up-right" class="size-4" />
                 </a>
               )}
               <a
-                class="btn btn-ghost btn-compact"
-                href={`${github.href}/${project.repo}`}
-                aria-label={`View ${project.name} source code on GitHub`}
+                class="link-sweep inline-flex min-h-11 items-center gap-2 text-teal"
+                href={`${github.href}/${project.repo}/blob/${project.file}`}
               >
-                <span class="btn-label">
-                  <Icon name="github" class="size-4" />
-                  Source
-                </span>
+                <Icon name="github" class="size-4" />
+                View code<span class="sr-only"> for {project.name}</span>
               </a>
             </div>
           </li>
         ))
       }
     </ul>
-    <a
-      href={`${github.href}?tab=repositories`}
-      class="link-sweep mt-8 inline-flex items-center gap-2 font-semibold text-teal"
-    >
-      All repositories on GitHub<Icon name="arrow-up-right" class="size-5" />
-    </a>
   </div>
 </section>

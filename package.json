@@ -15,7 +15,8 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "test": "playwright test",
-    "assets": "node scripts/render-assets.mjs"
+    "assets": "node scripts/render-assets.mjs",
+    "resume": "node scripts/render-resume.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

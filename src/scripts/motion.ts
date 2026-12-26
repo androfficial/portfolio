@@ -3,7 +3,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { setupParallax } from './parallax';
 import { setupPointerMotion } from './pointer';
-import { setupReveals } from './reveal';
 import { startSmoothScroll } from './smooth-scroll';
 import { setupTimelineRail } from './timeline-rail';
 import { setupVisualEntrances } from './visuals';
@@ -25,7 +24,6 @@ export function startMotion() {
 
       const cleanups: Array<() => void> = [];
       if (finePointer) cleanups.push(startSmoothScroll(), setupPointerMotion());
-      setupReveals();
       setupParallax();
       setupTimelineRail();
       setupVisualEntrances();
@@ -36,6 +34,7 @@ export function startMotion() {
       };
     },
   );
-
-  document.fonts?.addEventListener('loadingdone', () => ScrollTrigger.refresh());
+  const refresh = () => ScrollTrigger.refresh();
+  document.fonts?.addEventListener('loadingdone', refresh);
+  new ResizeObserver(refresh).observe(document.body);
 }

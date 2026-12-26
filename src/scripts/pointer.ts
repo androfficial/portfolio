@@ -16,27 +16,7 @@ function combine(cleanups: Cleanup[]): Cleanup {
 }
 
 export function setupPointerMotion(): Cleanup {
-  return combine([setupMagnetic(), setupTilt(), setupProximity()]);
-}
-
-function setupMagnetic(): Cleanup {
-  return combine(
-    Array.from(document.querySelectorAll<HTMLElement>('[data-magnetic]')).flatMap((element) => {
-      const moveX = gsap.quickTo(element, 'x', { duration: 0.5, ease: 'power3.out' });
-      const moveY = gsap.quickTo(element, 'y', { duration: 0.5, ease: 'power3.out' });
-      return [
-        listen<PointerEvent>(element, 'pointermove', (event) => {
-          const rect = element.getBoundingClientRect();
-          moveX((event.clientX - rect.left - rect.width / 2) * 0.3);
-          moveY((event.clientY - rect.top - rect.height / 2) * 0.4);
-        }),
-        listen(element, 'pointerleave', () => {
-          moveX(0);
-          moveY(0);
-        }),
-      ];
-    }),
-  );
+  return combine([setupTilt(), setupProximity()]);
 }
 
 function setupTilt(): Cleanup {
@@ -70,6 +50,7 @@ function setupProximity(): Cleanup {
       const zone = title.closest('section') ?? title;
 
       return [
+        () => split.revert(),
         listen<PointerEvent>(zone, 'pointermove', (event) => {
           const reach = title.getBoundingClientRect().height * 1.4;
           chars.forEach((char, index) => {

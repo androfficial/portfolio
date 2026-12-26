@@ -2,91 +2,71 @@
 import DateRange from './DateRange.astro';
 import Icon from './Icon.astro';
 import { caseAnchorId, type CaseStudy } from '../data/work';
-import { formatIndex } from '../utils/format';
 
 interface Props {
   study: CaseStudy;
-  index: string;
   reverse?: boolean;
 }
 
-const { study, index, reverse = false } = Astro.props;
+const { study, reverse = false } = Astro.props;
 const anchorId = caseAnchorId(study.id);
 const titleId = `${anchorId}-title`;
 ---
 
 <article
   id={anchorId}
-  class="grid gap-10 lg:scroll-mt-4 lg:grid-cols-12 lg:gap-16"
+  class="grid items-start gap-x-16 gap-y-7 lg:scroll-mt-4 lg:grid-cols-2"
   aria-labelledby={titleId}
   tabindex="-1"
 >
-  <div class:list={['lg:col-span-6', reverse && 'lg:order-2']}>
-    <figure class="overflow-hidden panel p-3 sm:p-5 lg:sticky lg:top-28" data-tilt data-case-visual>
-      <slot name="visual" />
-      <figcaption class="mt-3 px-2 pb-1 text-center label-mono">Illustration of the product flow</figcaption>
-    </figure>
-  </div>
-
-  <div class:list={['lg:col-span-6', reverse && 'lg:order-1']}>
-    <div data-reveal-group>
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2" data-reveal>
-        <span class="label-mono text-teal">Case {index}</span>
-        {study.kind && <span class="label-mono">{study.kind}</span>}
-      </div>
-      <h3 id={titleId} class="mt-5 font-display text-5xl font-medium tracking-[-0.035em] sm:text-6xl" data-reveal>
-        {study.name}
-      </h3>
-      <p class="mt-4 max-w-xl text-xl leading-snug sm:text-2xl" data-reveal>{study.title}</p>
-      <p
-        class="mt-6 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs font-semibold text-ink-muted"
-        data-reveal
-      >
-        <Icon name="lock" class="size-3.5 text-coral" />
-        Commercial product · private code
-      </p>
-      <dl class="mt-8 grid gap-4 border-y border-line py-5 sm:grid-cols-3" data-reveal>
-        <div>
-          <dt class="label-mono">Role</dt>
-          <dd class="mt-1 text-sm font-semibold">{study.role}</dd>
-        </div>
-        <div>
-          <dt class="label-mono">Company</dt>
-          <dd class="mt-1 text-sm font-semibold">{study.company}</dd>
-        </div>
-        <div>
-          <dt class="label-mono">Period</dt>
-          <dd class="mt-1 text-sm font-semibold"><DateRange period={study.period} /></dd>
-        </div>
-      </dl>
-      <p class="mt-8 text-lg leading-relaxed text-ink-muted" data-reveal>{study.context}</p>
-    </div>
-
-    <h4 class="mt-12 label-mono" data-reveal>What I built</h4>
-    <ol class="mt-5 grid gap-3" data-reveal-group>
-      {
-        study.highlights.map((highlight, position) => (
-          <li class="spotlight rounded-card border border-line bg-navy-raised/50 p-5" data-reveal data-spotlight>
-            <div class="flex gap-4">
-              <span class="pt-0.5 font-mono text-xs text-teal" aria-hidden="true">
-                {formatIndex(position + 1)}
-              </span>
-              <div class="min-w-0">
-                <h5 class="font-bold text-ink">{highlight.title}</h5>
-                <p class="mt-1.5 text-ink-muted">{highlight.text}</p>
-              </div>
+  <div class="lg:my-auto">
+    <p class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-ink-muted">
+      <span class="text-teal">{study.company}</span><DateRange period={study.period} />
+    </p>
+    <h3 id={titleId} class="mt-4 font-display text-3xl font-medium tracking-tight sm:text-4xl">{study.name}</h3>
+    <p class="mt-3 text-xl leading-snug font-semibold tracking-tight sm:text-2xl">{study.title}</p>
+    <p class="mt-4 max-w-prose leading-relaxed text-ink-muted">{study.context}</p>
+    <p class="mt-3 max-w-prose leading-relaxed text-ink">{study.outcome}</p>
+    <p class="mt-5 text-sm font-semibold text-teal">{study.stack.join(' · ')}</p>
+    <details class="group mt-5 border-t border-line-strong">
+      <summary class="flex min-h-12 w-fit items-center gap-2 text-base font-bold hover:text-teal">
+        <Icon name="plus" class="size-5 text-teal transition-transform group-open:rotate-45" />
+        Engineering details<span class="sr-only"> for {study.name}</span>
+      </summary>
+      <dl class="grid gap-4 pt-3 pb-2 text-base">
+        {
+          study.highlights.map((item) => (
+            <div>
+              <>
+                <dt class="font-bold">{item.title}</dt>
+                <dd class="mt-1 text-ink-muted">{item.text}</dd>
+              </>
             </div>
-          </li>
-        ))
-      }
-    </ol>
-
-    <h4 class="mt-12 label-mono" data-reveal>Outcome</h4>
-    <p class="mt-4 border-l-2 border-coral pl-5 text-lg leading-relaxed" data-reveal>{study.outcome}</p>
-
-    <h4 class="mt-12 label-mono" data-reveal>Stack</h4>
-    <ul class="mt-4 flex flex-wrap gap-2" data-reveal>
-      {study.stack.map((item) => <li class="chip">{item}</li>)}
-    </ul>
+          ))
+        }
+      </dl>
+    </details>
   </div>
+  <figure
+    class:list={[
+      'case-illustration relative rounded-panel border border-line lg:sticky lg:top-24',
+      !reverse && 'lg:col-start-1 lg:row-start-1',
+    ]}
+    data-case-visual
+    data-tilt
+  >
+    <div class="mx-auto max-w-[24rem] px-2 py-3 sm:py-4"><slot name="visual" /></div>
+    <figcaption class="sr-only">Illustration of the {study.name} workflow</figcaption>
+  </figure>
 </article>
+<style>
+  .case-illustration {
+    background: radial-gradient(ellipse at 50% 40%, rgb(23 48 75 / 80%), transparent 77%), var(--color-navy-raised);
+  }
+  #case-fabu .case-illustration {
+    background: radial-gradient(ellipse at 40% 38%, #2d2743, transparent 84%), var(--color-navy-raised);
+  }
+  #case-posbox .case-illustration {
+    background: radial-gradient(ellipse at 53% 45%, #113c42, transparent 89%), var(--color-navy-raised);
+  }
+</style>

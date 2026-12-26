@@ -7,9 +7,9 @@ const entrances: Record<string, gsap.TweenVars> = {
   drop: { opacity: 0, y: -16 },
   slide: { opacity: 0, x: -18 },
   'slide-back': { opacity: 0, x: 18 },
-  draw: { strokeDashoffset: 1, duration: 1.1, ease: 'power2.inOut' },
-  grow: { scaleX: 0, transformOrigin: '0% 50%', duration: 1.2 },
-  print: { attr: { height: 0 }, duration: 1.8, ease: 'power2.inOut' },
+  draw: { strokeDashoffset: 1, duration: 0.55, ease: 'power2.inOut' },
+  grow: { scaleX: 0, transformOrigin: '0% 50%', duration: 0.6 },
+  print: { attr: { height: 0 }, duration: 0.7, ease: 'power2.inOut' },
 };
 
 export function setupVisualEntrances() {
@@ -17,14 +17,14 @@ export function setupVisualEntrances() {
     if (!isBelowFold(visual)) continue;
 
     const entrance = gsap.timeline({
-      defaults: { duration: 0.9, ease: 'expo.out' },
+      defaults: { duration: 0.55, ease: 'expo.out' },
       scrollTrigger: { trigger: visual, start: 'top 78%', once: true },
     });
 
     for (const element of visual.querySelectorAll<SVGElement>('[data-enter]')) {
       const from = entrances[element.dataset.enter ?? ''];
       if (!from) continue;
-      entrance.from(element, { ...from }, Number(element.dataset.enterAt ?? 0));
+      entrance.from(element, { ...from }, Number(element.dataset.enterAt ?? 0) * 0.36);
     }
   }
 }

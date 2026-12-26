@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Curriculum vitae</title>
+    <style>
+      @font-face {
+        font-family: 'Unbounded';
+        font-weight: 300 900;
+        src: url('../src/assets/fonts/unbounded-latin.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Manrope';
+        font-weight: 200 800;
+        src: url('../src/assets/fonts/manrope-latin.woff2') format('woff2');
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        --ink: #0f1a31;
+        --accent: #00655f;
+        width: 210mm;
+        padding: 14mm 15mm;
+        background: white;
+        color: #233149;
+        font:
+          500 10.5pt/1.42 'Manrope',
+          sans-serif;
+        font-variant-ligatures: none;
+        print-color-adjust: exact;
+      }
+
+      header,
+      .position,
+      footer {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      header {
+        align-items: center;
+        margin-bottom: 12pt;
+      }
+
+      h1 {
+        color: var(--ink);
+        font:
+          550 23pt/1.2 'Unbounded',
+          sans-serif;
+        letter-spacing: -0.035em;
+        margin-bottom: 5pt;
+      }
+
+      .role {
+        font-size: 13pt;
+        font-weight: 800;
+        color: var(--accent);
+        margin-right: 10pt;
+      }
+
+      address {
+        display: grid;
+        text-align: right;
+        font-size: 9.5pt;
+        font-style: normal;
+        font-weight: 650;
+        line-height: 1.55;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration-thickness: 0.6pt;
+        text-underline-offset: 1.8pt;
+      }
+
+      .summary {
+        font-size: 11.5pt;
+        text-wrap: balance;
+      }
+
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: 10pt;
+        margin: 16pt 0 8pt;
+        color: var(--accent);
+        font-size: 10pt;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h2::after {
+        content: '';
+        flex: 1;
+        border-top: 0.8pt solid #a9cbc9;
+      }
+
+      article + article {
+        margin-top: 10pt;
+      }
+
+      .position {
+        align-items: baseline;
+        margin-bottom: 3pt;
+        white-space: nowrap;
+      }
+
+      h3 {
+        font-size: 10.5pt;
+        font-weight: 600;
+      }
+
+      strong {
+        color: var(--ink);
+        font-weight: 800;
+      }
+
+      h3 strong {
+        font-size: 12pt;
+      }
+
+      .period {
+        font-size: 10pt;
+        font-weight: 650;
+        color: #43546c;
+      }
+
+      ul {
+        padding-left: 13pt;
+      }
+
+      li::marker {
+        color: var(--accent);
+      }
+
+      li + li,
+      p + p {
+        margin-top: 2.5pt;
+      }
+
+      footer {
+        font-size: 10pt;
+      }
+
+      footer section:first-child {
+        flex: 1;
+        margin-right: 22pt;
+      }
+
+      .languages {
+        width: 27%;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1></h1>
+        <p><span class="role"></span><span class="location"></span></p>
+      </div>
+      <address></address>
+    </header>
+    <main>
+      <p class="summary">
+        <strong class="years"></strong> building retail checkout flows, subscription products and real-time
+        collaboration tools with React, TypeScript, Vue and Nuxt.
+      </p>
+      <section>
+        <h2>Experience</h2>
+        <template id="position">
+          <div class="position">
+            <h3><strong></strong> · <span></span></h3>
+            <span class="period"></span>
+          </div>
+        </template>
+        <article data-project="Posbox">
+          <ul>
+            <li>
+              Built split payments and receipt recovery for <strong>Posbox</strong> in Vue and Nuxt. Cashiers can
+              combine payment methods, defer a receipt and resume an interrupted sale.
+            </li>
+            <li>Integrated Monobank and IBAN payments, added cash rounding and built refund controls.</li>
+          </ul>
+        </article>
+        <article data-project="FABU">
+          <ul>
+            <li>
+              Owned the React and Remix frontend for <strong>FABU</strong>’s quiz, which handled most of its paid
+              traffic. Designed reusable steps so the team could A/B test questions and offers across campaigns.
+            </li>
+            <li>
+              Integrated Solidgate subscriptions and upsells. Added session recovery so customers could resume checkout
+              after an interruption.
+            </li>
+            <li>
+              Centralized tracking for Facebook Pixel, AppsFlyer, AppLovin and Google Tag Manager so the team could
+              compare quiz variants using the same checkout events.
+            </li>
+            <li>Built a CMS for <strong>SuitsMe</strong> and integrated WebGL rendering into the game interface.</li>
+          </ul>
+        </article>
+        <article data-project="4HUB">
+          <ul>
+            <li>
+              Built WebRTC video calls and WebSocket chat for <strong>4HUB</strong> in React and TypeScript. Added
+              upload progress and activity tracking to the file manager.
+            </li>
+            <li>
+              Developed <strong>TeamCollab</strong>, an Angular portal with role-based access and live activity reports.
+            </li>
+          </ul>
+        </article>
+        <article data-project="Agency projects">
+          <ul>
+            <li>
+              Joined full-time after a two-month internship. Built single-page apps, server-rendered sites, admin panels
+              and browser extensions with React, Vue and Angular.
+            </li>
+          </ul>
+        </article>
+      </section>
+      <section>
+        <h2>Technical skills</h2>
+        <p>
+          <strong>Frontend</strong> · TypeScript, JavaScript, React, Remix, Next.js, Vue.js, Nuxt, Angular, Tailwind CSS
+        </p>
+        <p><strong>State and APIs</strong> · Pinia, Redux Toolkit, RxJS, NgRx, REST, WebSocket, WebRTC</p>
+        <p><strong>Testing and delivery</strong> · Jest, React Testing Library, Cypress, Vite, GitHub Actions</p>
+        <p><strong>AI tools</strong> · Codex agents for parallel tasks, Context7 via MCP for library documentation</p>
+      </section>
+      <section>
+        <h2>Personal projects</h2>
+        <p>
+          <strong><a data-repo="vue-ai-chat">Vue AI Chat</a></strong> · A Vue 3 chat app with streaming replies,
+          editable messages and Markdown.
+        </p>
+        <p>
+          <strong><a data-repo="react-time-bridge">Time Bridge</a></strong> · A React app that finds overlapping working
+          hours across time zones.
+        </p>
+        <p>
+          <strong>Document automation</strong> · Built a Python workflow to render and check PDFs from YAML with Jinja2
+          and Playwright. I review changes drafted by Claude Cowork before approving them.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <section>
+        <h2>Education</h2>
+        <p><strong class="school"></strong></p>
+        <p class="degrees"></p>
+      </section>
+      <section class="languages">
+        <h2>Languages</h2>
+      </section>
+    </footer>
+  </body>
+</html>

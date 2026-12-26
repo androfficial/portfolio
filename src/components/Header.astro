@@ -4,9 +4,9 @@ import Icon from './Icon.astro';
 import LogoMark from './LogoMark.astro';
 import { contacts, findContact, profile } from '../data/profile';
 import { sections } from '../data/sections';
-import { formatIndex } from '../utils/format';
 
 const linkedin = findContact('linkedin');
+const github = findContact('github');
 ---
 
 <div class="scroll-progress" aria-hidden="true" data-scroll-progress></div>
@@ -15,11 +15,11 @@ const linkedin = findContact('linkedin');
   <div class="shell flex h-18 items-center justify-between gap-3">
     <a href="#top" class="flex items-center gap-3 rounded-full" data-scroll-link>
       <LogoMark id="header" class="size-9 shrink-0" />
-      <span class="sr-only text-[0.95rem] font-bold tracking-tight min-[26rem]:not-sr-only">{profile.name}</span>
+      <span class="sr-only text-[0.95rem] font-bold tracking-tight min-[25rem]:not-sr-only">{profile.name}</span>
     </a>
 
     <nav aria-label="Primary" class="hidden lg:block">
-      <div class="relative rounded-full border border-line bg-navy-raised/70 p-1" data-nav>
+      <div class="relative p-1" data-nav>
         <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
         <ul class="flex items-center">
           {
@@ -36,17 +36,13 @@ const linkedin = findContact('linkedin');
     </nav>
 
     <div class="flex items-center gap-2">
-      <ContactButton contact={linkedin} compact magnetic class="hidden sm:inline-flex" />
-      <button
-        type="button"
-        class="btn btn-icon btn-ghost motion-reduce:hidden"
-        title="Pause animations"
-        data-motion-toggle
+      <a
+        href={github.href}
+        class="grid size-10 place-items-center rounded-full text-ink-muted hover:text-ink"
+        rel="me"
+        aria-label="GitHub"><Icon name="github" /></a
       >
-        <Icon name="pause" class="motion-toggle-pause size-4" />
-        <Icon name="play" class="motion-toggle-play size-4" />
-        <span class="sr-only" data-motion-label>Pause animations</span>
-      </button>
+      <ContactButton contact={linkedin} compact class="hidden sm:inline-flex" />
       <button type="button" class="btn btn-ghost btn-compact lg:hidden" popovertarget="mobile-menu">
         <span class="btn-label">
           Menu
@@ -74,14 +70,13 @@ const linkedin = findContact('linkedin');
     <nav aria-label="Menu">
       <ul class="flex flex-col">
         {
-          sections.map((section, position) => (
+          sections.map((section) => (
             <li class="border-b border-line">
               <a
                 href={`#${section.id}`}
                 class="flex items-baseline gap-5 py-4 font-display text-[clamp(1.9rem,8vw,2.8rem)] font-medium tracking-tight"
                 data-scroll-link
               >
-                <span class="label-mono text-teal">{formatIndex(position + 1)}</span>
                 {section.label}
               </a>
             </li>

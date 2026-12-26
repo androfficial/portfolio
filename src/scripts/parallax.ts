@@ -30,7 +30,6 @@ function setupHeroParallax() {
   const layers: Array<[string, gsap.TweenVars]> = [
     ['[data-hero-backdrop]', { yPercent: 24 }],
     ['[data-hero-grid]', { yPercent: -12 }],
-    ['[data-hero-content]', { y: -90, opacity: 0.3 }],
   ];
   const timeline = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: scrubBetween(hero, 'top top') });
   for (const [selector, vars] of layers) {

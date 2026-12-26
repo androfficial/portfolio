@@ -1,6 +1,6 @@
 import type { Period } from './types';
 
-export type CaseId = 'fabu' | 'posbox';
+export type CaseId = 'fabu' | 'posbox' | '4hub';
 
 export interface Project {
   name: string;
@@ -28,7 +28,7 @@ export const roles: Role[] = [
       {
         name: 'Posbox',
         kind: 'POS and retail management platform',
-        text: 'I build checkout and receipt recovery, integrate payment methods and develop loyalty and inventory tools for retail teams.',
+        text: 'I work on the Vue and Nuxt point of sale, from cash rounding and refunds to loyalty programs and inventory checks.',
         caseId: 'posbox',
         stack: ['Vue.js', 'Nuxt.js', 'Pinia', 'Vuetify', 'SCSS'],
       },
@@ -43,7 +43,7 @@ export const roles: Role[] = [
       {
         name: 'FABU',
         kind: 'FemTech wellness app',
-        text: 'I owned the quiz frontend, from personalized paths and A/B tests to Solidgate checkout and tracking.',
+        text: 'I owned the quiz frontend, Solidgate subscriptions and event tracking across paid campaigns.',
         caseId: 'fabu',
         stack: ['React', 'Remix', 'TypeScript', 'Tailwind CSS'],
       },
@@ -63,14 +63,15 @@ export const roles: Role[] = [
     projects: [
       {
         name: '4HUB',
+        caseId: '4hub',
         kind: 'Team collaboration platform',
-        text: 'I built video calls with WebRTC, chat with WebSocket and a file manager with upload progress and activity tracking. I also worked on Kanban boards, task scheduling and analytics.',
+        text: 'I built WebRTC calls, WebSocket chat and file transfers. I also worked on Kanban boards, scheduling and analytics.',
         stack: ['React', 'TypeScript', 'Redux', 'WebRTC', 'WebSocket', 'Chart.js', 'Jest'],
       },
       {
         name: 'TeamCollab',
         kind: 'Internal admin portal',
-        text: 'I built an Angular portal for managing users, files and projects, including role-based permissions and live activity reports.',
+        text: 'I built an Angular admin portal with role-based access and live activity reports.',
         stack: ['Angular', 'TypeScript', 'RxJS', 'NgRx', 'Angular Material'],
       },
     ],
@@ -83,7 +84,7 @@ export const roles: Role[] = [
     projects: [
       {
         name: 'Agency projects',
-        text: 'I joined the team full-time after a two-month internship. I built single-page apps, server-rendered sites, admin panels, mobile apps and browser extensions. I also helped teams share components and state management conventions.',
+        text: 'After a two-month internship, I joined full-time and built single-page apps, server-rendered sites, admin panels and browser extensions across React, Vue and Angular.',
         stack: ['React', 'Vue.js', 'Angular', 'Next.js', 'TypeScript', 'Cypress'],
       },
     ],

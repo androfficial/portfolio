@@ -1,10 +1,13 @@
 ---
+import PaymentArtwork from './PaymentArtwork.astro';
+
 const total = 1250;
 const cash = 500;
 ---
 
-<figure class="payment-example mx-auto w-full max-w-[25rem]">
-  <div class="receipt relative bg-[#f2f7ff] px-6 pt-7 pb-9 text-navy sm:px-9 sm:pt-9">
+<figure class="payment-example relative mx-auto w-full max-w-[33rem]">
+  <PaymentArtwork />
+  <div class="receipt relative mx-auto bg-[#f2f7ff] px-5 pt-5 pb-7 text-navy sm:px-7 sm:pt-6">
     <div class="flex items-center justify-between gap-3">
       <h2 class="font-display text-base tracking-tight sm:text-lg">Split payment</h2>
       <svg class="size-7" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -12,9 +15,9 @@ const cash = 500;
         <path d="M2 10h22M7 15h4m6 9h4a5 5 0 0 0 5-5" stroke-linecap="round"></path>
       </svg>
     </div>
-    <div class="mt-5 flex items-center gap-5 border-y border-dashed border-navy/30 py-5">
+    <div class="mt-4 flex items-center gap-4 border-y border-dashed border-navy/30 py-4">
       <svg
-        class="size-16 shrink-0 -rotate-90 sm:size-20"
+        class="size-14 shrink-0 -rotate-90 sm:size-16"
         viewBox="0 0 80 80"
         fill="none"
         stroke-width="10"
@@ -39,7 +42,7 @@ const cash = 500;
         </p>
       </div>
     </div>
-    <div class="mt-5 flex justify-between gap-4 text-sm font-bold">
+    <div class="mt-4 flex justify-between gap-4 text-sm font-bold">
       <div>
         <label for="cash" class="flex items-center gap-2"
           ><span class="size-2.5 rounded-full bg-teal-deep"></span>Cash</label
@@ -63,12 +66,12 @@ const cash = 500;
       aria-describedby="split-hint"
       disabled
     />
-    <p id="split-hint" class="text-center text-sm font-semibold text-navy-high" data-split-hint>
-      Example payment in Ukrainian hryvnias
+    <p id="split-hint" class="mt-1 text-center text-sm font-semibold text-navy-high" data-split-hint>
+      Example in Ukrainian hryvnias
     </p>
-    <div class="barcode mt-6 h-6" aria-hidden="true"></div>
+    <div class="barcode mt-4 h-5" aria-hidden="true"></div>
   </div>
-  <figcaption class="mt-6 text-center text-sm text-ink-muted">Checkout example · No real payment</figcaption>
+  <figcaption class="mt-4 text-center text-sm text-ink-muted">Interactive example · No payment is made</figcaption>
 </figure>
 
 <script>
@@ -93,17 +96,27 @@ const cash = 500;
     slider.addEventListener('input', update);
     update();
     slider.disabled = false;
-    hint.textContent = 'Move the slider to split the total';
+    hint.textContent = 'Slide to split the total';
   }
 </script>
 
 <style>
   .payment-example {
-    filter: drop-shadow(0 24px 26px #060c1a66);
+    padding-top: min(18%, 5.75rem);
+    filter: drop-shadow(0 22px 28px #060c1a55);
   }
 
+  .payment-example:before {
+    content: '';
+    position: absolute;
+    inset: 25% 16% 8%;
+    box-shadow: 0 25px 65px #070c1955;
+  }
   .receipt {
-    border-radius: 16px 16px 0 0;
+    width: clamp(16.25rem, 69%, 22.5rem);
+    max-width: 100%;
+    background-image: linear-gradient(112deg, #fff, #e5ecf7);
+    border-radius: 12px 12px 0 0;
     mask:
       linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat,
       conic-gradient(from 135deg at 50% 0, transparent 90deg, black 0) bottom / 18px 9px repeat-x;
@@ -116,6 +129,7 @@ const cash = 500;
 
   .cash-slider:focus-visible {
     outline: 2px solid var(--color-navy);
+    outline-offset: 0;
   }
 
   .cash-slider::-webkit-slider-thumb {

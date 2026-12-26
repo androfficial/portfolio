@@ -18,9 +18,7 @@ interface CaseContent {
 
 export interface CaseStudy extends CaseContent {
   name: string;
-  kind?: string;
   company: string;
-  role: string;
   period: Period;
 }
 
@@ -29,7 +27,7 @@ const cases: CaseContent[] = [
     id: 'fabu',
     title: 'From a personalized quiz to a paid subscription.',
     context:
-      'Most of FABU’s paid traffic went through a quiz. I owned the frontend in React and Remix. The team needed to try different questions and offers without rebuilding the entire checkout for every campaign.',
+      'Most of FABU’s paid traffic went through a quiz. I built the React and Remix frontend so the team could change questions and offers without rebuilding checkout.',
     highlights: [
       {
         title: 'Reusable quiz steps',
@@ -48,8 +46,8 @@ const cases: CaseContent[] = [
         text: 'I centralized quiz and checkout events for Facebook Pixel, AppsFlyer, AppLovin and Google Tag Manager.',
       },
     ],
-    outcome: 'The team could compare quiz variants across campaigns. Customers could resume an interrupted checkout.',
-    stack: ['React', 'Remix', 'TypeScript', 'Solidgate', 'Tailwind CSS', 'Vite'],
+    outcome: 'The team could A/B test each campaign. Customers could resume checkout after a failed payment.',
+    stack: ['React', 'Remix', 'TypeScript', 'Solidgate'],
     visualLabel:
       'Traffic from Facebook, AppLovin and Google Ads flows through two quiz variants into checkout, upsell and subscription.',
   },
@@ -57,7 +55,7 @@ const cases: CaseContent[] = [
     id: 'posbox',
     title: 'One checkout for split payments, returns and interrupted sales.',
     context:
-      'At Checkbox Group, I build the Vue and Nuxt interfaces that cashiers use at the counter. A single sale can involve several payment methods, a deferred receipt or a refund on a later shift.',
+      'When a shopper pays partly in cash and partly by card, the cashier needs to track the remaining balance and round only the cash amount.',
     highlights: [
       {
         title: 'Payment methods',
@@ -77,9 +75,33 @@ const cases: CaseContent[] = [
       },
     ],
     outcome:
-      'Cashiers can complete a sale using more than one payment method and recover a receipt when checkout is interrupted.',
-    stack: ['Vue.js', 'Nuxt.js', 'JavaScript', 'Pinia', 'Vuetify', 'Big.js', 'SCSS'],
-    visualLabel: 'A printed receipt connects checkout, fiscalization, payments, loyalty, inventory and documents.',
+      'I built controls for combining payment methods on one receipt. Cashiers can put a sale on hold and pick up where they left off.',
+    stack: ['Vue', 'Nuxt', 'Pinia', 'Big.js'],
+    visualLabel: 'A printed receipt connects checkout, fiscal data, payments, loyalty, inventory and documents.',
+  },
+  {
+    id: '4hub',
+    title: 'Calls, messages and files in one workspace.',
+    context:
+      'Teams needed to share files while talking, then see what had changed after a call. I built the calling, chat and file management interfaces in React.',
+    outcome:
+      'Upload progress and an activity history let teammates follow transfers during a call and check them later.',
+    highlights: [
+      {
+        title: 'Communication',
+        text: 'I used WebRTC for video and WebSocket for chat, so teammates could share a link or leave a message during a call.',
+      },
+      {
+        title: 'File activity',
+        text: 'I added feedback for transfers in progress and activity tracking for users working with large collections of files.',
+      },
+      {
+        title: 'Project coordination',
+        text: 'I also built Kanban boards, task scheduling and dashboards for project progress and storage usage.',
+      },
+    ],
+    stack: ['React', 'TypeScript', 'WebRTC', 'WebSocket'],
+    visualLabel: 'A live video call connects to a team conversation and a file upload with a progress indicator.',
   },
 ];
 
@@ -88,9 +110,7 @@ export const caseStudies: CaseStudy[] = cases.map((content) => {
   return {
     ...content,
     name: project.name,
-    kind: project.kind,
     company: role.company,
-    role: role.title,
     period: role.period,
   };
 });

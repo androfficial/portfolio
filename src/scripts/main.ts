@@ -1,8 +1,6 @@
 import { startLocalClock, syncCurrentYear } from './clock';
 import { setupMenu } from './menu';
-import { setupMotionToggle } from './motion-toggle';
 import { setupNavigation } from './navigation';
-import { setupSpotlights } from './spotlight';
 import { watchVisualLoops } from './visual-loops';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,6 +18,7 @@ function loadMotion() {
   if (motionRequested || reducedMotion.matches) return;
   motionRequested = true;
   whenIdle(() => {
+    if (finePointer.matches) loadAurora();
     import('./motion').then(({ startMotion }) => startMotion(), keepStaticPage);
   });
 }
@@ -27,18 +26,13 @@ function loadMotion() {
 function loadAurora() {
   const canvas = document.querySelector<HTMLCanvasElement>('[data-aurora]');
   if (!canvas) return;
-  whenIdle(() => {
-    import('./aurora').then(({ startAurora }) => startAurora(canvas), keepStaticPage);
-  });
+  import('./aurora').then(({ startAurora }) => startAurora(canvas), keepStaticPage);
 }
 
 setupNavigation();
 setupMenu();
-setupMotionToggle();
 startLocalClock();
 syncCurrentYear();
 watchVisualLoops();
-if (finePointer.matches) setupSpotlights();
-loadAurora();
 loadMotion();
 reducedMotion.addEventListener('change', loadMotion);

@@ -3,18 +3,6 @@ export interface SkillGroup {
   items: string[];
 }
 
-export interface SkillHighlight {
-  name: string;
-  note: string;
-}
-
-export const skillHighlights: SkillHighlight[] = [
-  { name: 'Vue.js', note: '3+ years' },
-  { name: 'Nuxt 3', note: 'In production' },
-  { name: 'React', note: 'Next.js and Remix' },
-  { name: 'Angular', note: 'RxJS and NgRx' },
-];
-
 export const skillGroups: SkillGroup[] = [
   {
     title: 'Frameworks',
@@ -73,23 +61,6 @@ export const skillGroups: SkillGroup[] = [
     title: 'AI and automation',
     items: ['Claude Cowork', 'Codex', 'MCP', 'Context7', 'Python', 'Jinja2', 'YAML', 'Playwright'],
   },
-];
-
-export const marqueeItems = [
-  'Vue.js',
-  'Nuxt.js',
-  'React',
-  'Next.js',
-  'Remix',
-  'Angular',
-  'TypeScript',
-  'Pinia',
-  'Redux Toolkit',
-  'RxJS',
-  'Tailwind CSS',
-  'Vite',
-  'WebRTC',
-  'WebSocket',
 ];
 
 export const knowsAbout = [

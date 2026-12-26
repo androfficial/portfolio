@@ -1,0 +1,74 @@
+---
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+const wave = [8, 15, 24, 12, 31, 43, 20, 14, 32, 22, 34, 13, 9, 18, 10];
+---
+
+<svg viewBox="0 0 520 620" class="block h-auto w-full" role="img" aria-labelledby="workspace-title" data-visual>
+  <title id="workspace-title">{label}</title>
+  <defs>
+    <pattern id="workspace-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" class="fill-mist/14"></circle>
+    </pattern>
+    <linearGradient id="call-window" x1="0" x2=".9" y1="0" y2="1">
+      <stop stop-color="#253e65"></stop><stop offset="1" stop-color="#0f192f"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="520" height="620" fill="url(#workspace-grid)"></rect>
+  <g class="v-flow flow-dash">
+    <path d="M128 255V340Q128 365 153 365H202 M394 256V308 M373 410V464Q373 504 333 504H276"></path>
+  </g>
+  <g data-enter="rise">
+    <rect x="46" y="68" width="428" height="202" rx="20" fill="url(#call-window)" class="stroke-mist/40"></rect>
+    <g class="fill-ink-muted"
+      ><circle cx="69" cy="88" r="3"></circle><circle cx="80" cy="88" r="3"></circle><circle cx="91" cy="88" r="3"
+      ></circle></g
+    >
+    <text x="260" y="95" class="v-label" text-anchor="middle">VIDEO CALL</text>
+    {
+      [64, 266].map((x, i) => (
+        <g>
+          <rect
+            x={x}
+            y="111"
+            width="190"
+            height="138"
+            rx="12"
+            class={i ? 'fill-navy/80 stroke-mist/20' : 'fill-teal/10 stroke-teal'}
+          />
+          <circle cx={x + 95} cy="169" r="35" class={i ? 'fill-coral/20' : 'fill-teal/30'} />
+          <circle cx={x + 95} cy="161" r="10" class={i ? 'fill-coral' : 'fill-teal'} />
+          <path
+            d={`M${x + 75} 191 Q${x + 95} 155 ${x + 115} 191 Q${x + 95} 208 ${x + 75} 191`}
+            class={i ? 'fill-coral' : 'fill-teal'}
+          />
+          {wave.map((height, index) => (
+            <rect
+              x={x + 59 + index * 5}
+              y={225 - (i ? 2 : height / 5)}
+              width="3"
+              height={i ? 4 : height * 0.4}
+              rx="1.5"
+              class={i ? 'fill-ink-faint' : 'fill-teal'}
+            />
+          ))}
+        </g>
+      ))
+    }
+  </g>
+  <g data-enter="slide-back" data-enter-at=".2">
+    <rect x="188" y="311" width="280" height="105" rx="16" class="v-card"></rect>
+    <text x="207" y="338" class="v-label">TEAM CHAT</text>
+    <circle cx="222" cy="374" r="16" class="fill-coral/70"></circle>
+    <path d="M255 365H411M255 382H350" stroke-width="7" stroke-linecap="round" class="stroke-ink-muted/60"></path>
+  </g>
+  <g data-enter="slide" data-enter-at=".35">
+    <rect x="45" y="450" width="285" height="112" rx="16" class="v-card"></rect>
+    <path d="M70 475H87L97 485V511H70ZM87 475V485H97" class="stroke-teal" stroke-width="2" fill="none"></path>
+    <text x="114" y="491" class="v-label">FILE UPLOAD</text>
+    <path d="M72 534H303" class="stroke-navy-high" stroke-linecap="round" stroke-width="8"></path>
+    <rect x="68" y="530" width="157" height="8" rx="4" class="fill-teal" data-enter="grow" data-enter-at=".45"></rect>
+  </g>
+</svg>

@@ -1,5 +1,4 @@
 ---
-import SectionEyebrow from './SectionEyebrow.astro';
 import type { SectionView } from '../data/sections';
 
 interface Props {
@@ -9,12 +8,8 @@ interface Props {
 const { section } = Astro.props;
 ---
 
-<header class="grid gap-8 lg:grid-cols-12 lg:items-end">
-  <div class="lg:col-span-7">
-    <SectionEyebrow section={section} />
-    <h2 id={section.titleId} class="section-title mt-6 font-display" data-split>{section.title}</h2>
-  </div>
-  <p class="text-lg leading-relaxed text-ink-muted lg:col-span-5 lg:pb-2" data-reveal>
-    {section.intro}
-  </p>
+<header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-line-strong pt-8 sm:pt-10">
+  <h2 id={section.titleId} class="section-title font-display">{section.title}</h2>
+  {section.intro && <p class="max-w-[50ch] text-base leading-relaxed text-ink-muted">{section.intro}</p>}
+  <slot />
 </header>

@@ -8,7 +8,7 @@ export function setSmoothScroller(instance: Lenis | null) {
 
 export function scrollToTarget(target: HTMLElement, onArrive: () => void) {
   if (lenis) {
-    lenis.scrollTo(target, { duration: 1.3, onComplete: onArrive });
+    lenis.scrollTo(target, { duration: 0.65, onComplete: onArrive });
     return;
   }
   target.scrollIntoView({ block: 'start' });

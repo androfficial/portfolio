@@ -5,11 +5,11 @@ One-page portfolio of Andrii Nakonechnyi, Senior Frontend Engineer in Kyiv. Buil
 ## Content rules
 
 - Use Andrii's CV for commercial work and the linked public repositories for code samples. Keep personal AI automation separate from employer work.
-- FABU and Posbox are commercial products with private code. The page says so, and the case visuals are original abstract SVG diagrams captioned "Illustration of the product flow".
-- Public contacts are LinkedIn, Telegram and GitHub.
+- FABU, Posbox and 4HUB are commercial products with private code. Their case studies use original SVG illustrations. Keep the case IDs stable so shared links continue to work.
+- Public contacts are LinkedIn, Telegram and GitHub. Only publish contact details that already appear on the site. The downloadable CV has its own one-page template.
 - Copy is simple English and avoids em and en dashes. Date ranges use an SVG arrow with a hidden "to" for screen readers (`DateRange.astro`).
 - The typed modules in `src/data/` hold the profile and project content. `SplitPayment.astro` contains a local checkout example with a fixed total in UAH. It performs no transactions and collects no data.
-- Each fact is written once: section numbers follow the order in `sections.ts`, case studies take the company, role and period from `experience.ts`, and the years of experience come from `profile.ts`.
+- Case studies and the CV share company names and dates with the timeline in `experience.ts`. Public project links use specific commits and line ranges. Check the highlighted lines when updating a link.
 
 ## Develop
 
@@ -24,32 +24,34 @@ npm run build      # static site in dist/
 npm run preview    # serves dist/ at http://localhost:4321/portfolio/ (stop with: npx astro preview stop)
 npm test           # Playwright smoke tests against dist/ in local Chrome (build first)
 npm run assets     # re-renders public/og.jpg and the PNG favicons with local Chrome
+npm run resume     # renders the one-page public CV in public/
 ```
 
-`npm run assets` uses `playwright-core` with the installed Google Chrome. Set `CHROME_PATH` to use another Chromium build. Run it after changing `brand/og.html`, `public/favicon.svg`, or the name, role, years, headline or stack in `src/data/profile.ts`.
+Both rendering commands use `playwright-core` with the installed Google Chrome. Set `CHROME_PATH` to use another Chromium build. Run `npm run assets` after changing `brand/og.html`, `public/favicon.svg` or the name, role, years, headline or stack in `src/data/profile.ts`.
+
+Run `npm run resume` after changing `brand/resume.html`, career dates, education or profile links. The renderer checks that the fonts loaded and the content fits on one A4 page. Review the PDF and commit it alongside the source changes. The production build serves this file directly.
 
 ## Structure
 
 - `src/pages/index.astro` assembles the sections; `src/pages/404.astro` becomes the GitHub Pages 404 for the project path.
-- `src/layouts/Base.astro` holds the head: title, description, canonical URL, Open Graph and Twitter tags, JSON-LD (`ProfilePage` with a `Person`), favicons, font preloads and the saved animation preference.
-- `src/data/` has the content: `profile.ts` (identity, years of experience, headline, contacts, education, languages), `sections.ts` (navigation order, section titles and intros), `work.ts` (FABU and Posbox cases), `experience.ts` (timeline), `projects.ts` (public code examples), `approach.ts` (working principles), `skills.ts` and the shared `types.ts`.
-- `src/components/` has one component per section plus `CaseStudy`, `FunnelVisual` and `PosVisual` (animated SVG diagrams), `SectionHeading`, `SectionEyebrow`, `ContactButton` (every LinkedIn, Telegram and GitHub link), `DateRange`, `Icon`, `LogoMark` and `ClientScripts` (the client script entry).
-- `src/utils/` has small shared helpers: `formatIndex` for the `01` style numbers and `withBase` for paths under `BASE_PATH`.
-- `src/scripts/main.ts` is the only eagerly loaded script (about 3 KB gzip): anchor navigation with focus management, header state, active section indicator, scroll progress, the popover menu, the animation pause toggle, spotlight cards, the local clock, the footer year and the diagram loop observer. On idle it loads two chunks, and if a chunk fails to load the page simply stays static:
-  - `motion.ts` (GSAP, ScrollTrigger, SplitText, Lenis): scroll reveals, split headings, parallax, the experience timeline rail, diagram entrances, magnetic buttons, tilt and the proximity effect on the contact heading. It is never downloaded under `prefers-reduced-motion: reduce`.
-  - `aurora.ts`: the WebGL background of the hero.
-- `src/styles/global.css` defines the tokens (navy, teal, coral, type, easing) with Tailwind `@theme`, the CSS-only hero intro, and the few component styles that read better as CSS. The SVG diagrams and the logo take their colours from these tokens through `fill-*`, `stroke-*` and `stop-*` utilities; only `theme-color`, the favicon, `brand/og.html` and the WebGL shader repeat the hex values. Buttons, chips and panels are `@utility` classes, and the other component styles sit in `@layer components`, so a utility class in the markup always wins over them.
+- `src/layouts/Base.astro` holds the head: title, description, canonical URL, Open Graph and Twitter tags, JSON-LD (`ProfilePage` with a `Person`), favicons, font preloads and social preview metadata.
+- `src/data/` holds the profile, case studies, public code links, timeline, skills and section copy.
+- `src/components/` includes the page sections, `SplitPayment` and `PaymentArtwork`, the three case diagrams (`FunnelVisual`, `PosVisual` and `WorkspaceVisual`) and shared controls.
+- `src/utils/url.ts` resolves public paths under `BASE_PATH`.
+- `src/scripts/main.ts` handles anchor navigation, keyboard focus, scroll progress, the menu, local time and diagram visibility. The slider has its own script. The following enhancements load on idle when motion is enabled.
+  - `motion.ts` uses GSAP, ScrollTrigger, SplitText and Lenis for parallax, the timeline rail, diagram entrances, tilt and the contact heading.
+  - `aurora.ts` draws the WebGL background for devices with a fine pointer and hover support.
+- `src/styles/global.css` defines the navy, teal and coral palette, type, motion, button styles and shared SVG styles.
 - `src/assets/fonts/` has Unbounded and Manrope (variable woff2, latin, SIL OFL 1.1). The Astro Fonts API self-hosts them, preloads them and generates metric-matched fallbacks.
 - `brand/og.html` is the layout of the 1200×630 Open Graph image. `scripts/render-assets.mjs` fills its text from `src/data/profile.ts` (Node 24 runs the TypeScript module directly) and renders it and the favicons into `public/`.
 
 ## Motion and accessibility
 
 - The hero intro (word reveal and fades) is pure CSS, so the first screen does not wait for JavaScript and works without it.
-- Scroll motion runs inside `gsap.matchMedia()`. Elements that are already on screen when motion starts are never hidden, so deep links and restored scroll positions do not flash.
+- Scroll motion runs inside `gsap.matchMedia()`. Illustrations that are already visible on load skip their entrance animation. Opening engineering details or skills updates the scroll positions.
 - Lenis smooth scrolling runs only on devices with a fine pointer; touch devices keep native scrolling. Both respect `scroll-padding-top`, so anchors land below the fixed header.
-- `prefers-reduced-motion: reduce` turns off smooth scrolling, scroll animations, parallax, loops and the pointer effects, and the WebGL background draws one static frame.
-- The header has a pause button (WCAG 2.2.2) that stops the background, the marquee and the diagram loops. The choice is saved in `localStorage` and applied before first paint, the icon follows it from that first paint, and the button label switches between "Pause animations" and "Play animations".
-- The WebGL background starts on idle, compiles its shader asynchronously (`KHR_parallel_shader_compile`), skips devices without hardware acceleration (`failIfMajorPerformanceCaveat`), renders at half resolution and 30 fps, and pauses when off screen or in a background tab. A CSS gradient is the fallback.
+- `prefers-reduced-motion: reduce` turns off smooth scrolling, scroll animations, parallax, loops and pointer effects. A reduced-motion initial load uses a static CSS background and skips both animation chunks.
+- The diagrams animate briefly when they enter the viewport. The desktop background settles after four seconds and responds to pointer movement. WebGL starts on idle, compiles its shader asynchronously (`KHR_parallel_shader_compile`), skips devices without hardware acceleration (`failIfMajorPerformanceCaveat`), renders at half resolution and 30 fps, and pauses when off screen or in a background tab. A CSS gradient is the fallback.
 - The mobile menu is a native `popover`, so it opens without JavaScript. With JavaScript the rest of the page becomes `inert`, scrolling locks, and focus goes to the first link and back to the menu button on close.
 - The contact heading reacts to the pointer with text stroke, color and transforms only, so it never shifts layout.
 - Split text keeps the original sentence for screen readers (`aria: 'auto'`), the payment slider announces both amounts, and decorative layers are `aria-hidden`.
@@ -70,9 +72,9 @@ npx lighthouse http://localhost:4321/portfolio/ --view
 npx lighthouse http://localhost:4321/portfolio/ --preset=desktop --view
 ```
 
-`tests/smoke.spec.ts` runs on a desktop and a Pixel 7 profile. It checks that the page loads without console errors, focus stays inside the open menu and returns to the menu button, case study anchors land right below the header, the pause choice survives a reload, scroll progress never restyles the root element, and the 404 page links back home.
+`tests/smoke.spec.ts` runs on a desktop and a Pixel 7 profile. It checks that the page loads without console errors, focus stays inside the open menu and returns to the menu button, case study anchors land right below the header, scroll progress never restyles the root element, and the 404 page links back home.
 
-Manual checks: keyboard only (skip link, nav, menu, Escape), macOS Reduce motion, the pause button, widths from 320 px up, and a reading of every sentence against the CV.
+Manual checks: keyboard only (skip link, nav, menu, Escape), macOS Reduce motion, widths from 320 px up, and a reading of every sentence against the CV.
 
 ## Deploy
 
