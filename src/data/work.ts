@@ -1,11 +1,9 @@
 import { findCaseProject, type CaseId } from './experience';
-import { experienceMetric } from './profile';
-import type { Metric, Period } from './types';
+import type { Period } from './types';
 
 export interface Highlight {
   title: string;
-  text?: string;
-  items?: string[];
+  text: string;
 }
 
 interface CaseContent {
@@ -13,8 +11,7 @@ interface CaseContent {
   title: string;
   context: string;
   highlights: Highlight[];
-  metrics: Metric[];
-  outcome?: string;
+  outcome: string;
   stack: string[];
   visualLabel: string;
 }
@@ -27,148 +24,62 @@ export interface CaseStudy extends CaseContent {
   period: Period;
 }
 
-const fabuMetrics: Metric[] = [
-  {
-    value: 80,
-    prefix: '',
-    suffix: '%+',
-    label: 'of product traffic went through the quiz platform',
-    spoken: 'Over 80 percent of product traffic went through the quiz platform',
-  },
-  {
-    value: 15,
-    prefix: '~',
-    suffix: '%',
-    label: 'higher conversion from fast funnel iteration and A/B tests',
-    spoken: 'About 15 percent higher conversion from fast funnel iteration and A/B tests',
-  },
-  {
-    value: 20,
-    prefix: '~',
-    suffix: '%',
-    label: 'fewer incomplete purchases after the payment flow work',
-    spoken: 'About 20 percent fewer incomplete purchases after the payment flow work',
-  },
-];
-
-const fabu = findCaseProject('fabu').project;
-
-export const heroMetrics: Metric[] = [
-  experienceMetric,
-  ...fabuMetrics.map((metric) => ({ ...metric, tag: fabu.name, spoken: `${fabu.name}: ${metric.spoken}` })),
-];
-
 const cases: CaseContent[] = [
   {
     id: 'fabu',
-    title: 'Quiz funnels and payments for a subscription wellness app.',
+    title: 'From a personalized quiz to a paid subscription.',
     context:
-      'FABU acquires users through Facebook, AppLovin and Google Ads traffic. Most of that traffic lands in the quiz platform, and the payment flows turn it into subscriptions.',
+      'Most of FABU’s paid traffic went through a quiz. I owned the frontend in React and Remix. The team needed to try different questions and offers without rebuilding the entire checkout for every campaign.',
     highlights: [
       {
-        title: 'Modular quiz platform',
-        text: 'Personalized acquisition flows for Facebook, AppLovin and Google Ads traffic.',
+        title: 'Reusable quiz steps',
+        text: 'I designed reusable quiz modules so the team could adapt the questions and their order for each campaign.',
       },
       {
-        title: 'Fast experiments',
-        text: 'Fast funnel iteration, A/B testing and systematic hypothesis validation.',
+        title: 'Experiments across channels',
+        text: 'I built personalized paths for Facebook, AppLovin and Google Ads campaigns and supported A/B tests of different quiz flows.',
       },
       {
-        title: 'Payments and monetization',
-        text: 'Solidgate integration with fallback scenarios, session recovery, upsells and subscriptions.',
+        title: 'Checkout recovery',
+        text: 'I integrated Solidgate subscriptions and upsells, with payment fallbacks and session recovery for interrupted purchases.',
       },
       {
-        title: 'Compliance and tracking',
-        text: 'GDPR and CCPA compliance and centralized tracking across the funnel.',
+        title: 'Consistent tracking',
+        text: 'I centralized quiz and checkout events for Facebook Pixel, AppsFlyer, AppLovin and Google Tag Manager.',
       },
     ],
-    metrics: fabuMetrics,
-    stack: ['React', 'Remix', 'TypeScript', 'Tailwind CSS', 'Vite', 'TeamCity'],
+    outcome: 'The team could compare quiz variants across campaigns. Customers could resume an interrupted checkout.',
+    stack: ['React', 'Remix', 'TypeScript', 'Solidgate', 'Tailwind CSS', 'Vite'],
     visualLabel:
-      'Abstract diagram: traffic from Facebook, AppLovin and Google Ads flows through quiz steps with an A and B variant into checkout, upsell and subscription.',
+      'Traffic from Facebook, AppLovin and Google Ads flows through two quiz variants into checkout, upsell and subscription.',
   },
   {
     id: 'posbox',
-    title: 'Checkout, fiscalization and back office for retail teams.',
+    title: 'One checkout for split payments, returns and interrupted sales.',
     context:
-      'A production POS and retail management platform. It covers sales, fiscal operations, inventory, customer management and back-office workflows.',
+      'At Checkbox Group, I build the Vue and Nuxt interfaces that cashiers use at the counter. A single sale can involve several payment methods, a deferred receipt or a refund on a later shift.',
     highlights: [
       {
-        title: 'Checkout and payments',
-        items: [
-          'Sales and returns',
-          'Deferred receipts',
-          'Cashier operations',
-          'Shift management',
-          'Receipt recovery',
-          'Mixed payments',
-          'Certificates',
-          'IBAN',
-          'Monobank integrations',
-          'Refunds',
-          'Fiscal cash rounding',
-        ],
+        title: 'Payment methods',
+        text: 'I built split payments, integrated IBAN and Monobank and implemented rounding rules for cash payments.',
       },
       {
-        title: 'Loyalty and CRM',
-        items: [
-          'Loyalty levels',
-          'Gifts',
-          'Client segmentation',
-          'Bonus flows',
-          'Client import and export',
-          'Purchase history',
-          'Promotions',
-          'Discounts',
-        ],
+        title: 'Receipt recovery',
+        text: 'I added controls to defer a receipt, recover an interrupted sale, process returns and issue refunds.',
       },
       {
-        title: 'Inventory and documents',
-        items: [
-          'Product catalog',
-          'Barcode scanning',
-          'Stock validation',
-          'Supplies',
-          'Waybills',
-          'Manufacturing',
-          'Online order documents',
-          'Print-ready templates',
-        ],
+        title: 'Store operations',
+        text: 'I worked on cashier shifts, barcode scanning and stock checks, as well as purchase history and loyalty programs.',
       },
       {
-        title: 'Platform health',
-        items: [
-          'API request handling refactor',
-          'Localization restructure',
-          'Unused i18n keys removed',
-          'Standard frontend workflows',
-          'Multi-market product behavior',
-        ],
+        title: 'Multiple markets',
+        text: 'I refactored how the frontend handles API requests and reorganized translations for different markets.',
       },
     ],
-    metrics: [],
     outcome:
-      'A more reliable platform that is easier to maintain, with frontend support for product behavior in more than one market.',
-    stack: [
-      'Vue.js',
-      'Nuxt.js',
-      'JavaScript',
-      'Pinia',
-      'Vuetify',
-      'Pug',
-      'SCSS',
-      'Lodash',
-      'Moment.js',
-      'Big.js',
-      'ApexCharts',
-      'EUSignCP',
-      'GTM',
-      'Amplitude',
-      'Userflow',
-      'GitLab',
-    ],
-    visualLabel:
-      'Abstract diagram: a printed receipt at the center, connected to checkout, fiscalization, payments, loyalty, inventory and documents modules.',
+      'Cashiers can complete a sale using more than one payment method and recover a receipt when checkout is interrupted.',
+    stack: ['Vue.js', 'Nuxt.js', 'JavaScript', 'Pinia', 'Vuetify', 'Big.js', 'SCSS'],
+    visualLabel: 'A printed receipt connects checkout, fiscalization, payments, loyalty, inventory and documents.',
   },
 ];
 

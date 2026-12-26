@@ -1,14 +1,14 @@
 # Andrii Nakonechnyi · Portfolio
 
-One-page portfolio of Andrii Nakonechnyi, Frontend Developer in Kyiv. Built with Astro 7, Tailwind CSS 4, GSAP and Lenis, deployed to GitHub Pages at [androfficial.github.io/portfolio](https://androfficial.github.io/portfolio/). The page makes no third-party requests.
+One-page portfolio of Andrii Nakonechnyi, Senior Frontend Engineer in Kyiv. Built with Astro 7, Tailwind CSS 4, GSAP and Lenis, deployed to GitHub Pages at [androfficial.github.io/portfolio](https://androfficial.github.io/portfolio/). The page makes no third-party requests.
 
 ## Content rules
 
-- Every fact on the page comes from Andrii's CV. No invented metrics, testimonials, screenshots, repositories or project links.
-- FABU and Posbox are commercial products with private code. The page says so, and the case visuals are original abstract SVG diagrams captioned "Illustrative diagram · not the product UI".
+- Use Andrii's CV for commercial work and the linked public repositories for code samples. Keep personal AI automation separate from employer work.
+- FABU and Posbox are commercial products with private code. The page says so, and the case visuals are original abstract SVG diagrams captioned "Illustration of the product flow".
 - Public contacts are LinkedIn, Telegram and GitHub.
 - Copy is simple English and avoids em and en dashes. Date ranges use an SVG arrow with a hidden "to" for screen readers (`DateRange.astro`).
-- All copy lives in typed modules in `src/data/`, apart from the markup.
+- The typed modules in `src/data/` hold the profile and project content. `SplitPayment.astro` contains a local checkout example with a fixed total in UAH. It performs no transactions and collects no data.
 - Each fact is written once: section numbers follow the order in `sections.ts`, case studies take the company, role and period from `experience.ts`, and the years of experience come from `profile.ts`.
 
 ## Develop
@@ -32,19 +32,19 @@ npm run assets     # re-renders public/og.jpg and the PNG favicons with local Ch
 
 - `src/pages/index.astro` assembles the sections; `src/pages/404.astro` becomes the GitHub Pages 404 for the project path.
 - `src/layouts/Base.astro` holds the head: title, description, canonical URL, Open Graph and Twitter tags, JSON-LD (`ProfilePage` with a `Person`), favicons, font preloads and the saved animation preference.
-- `src/data/` has the content: `profile.ts` (identity, years of experience, headline, contacts, education, languages), `sections.ts` (navigation order, section titles and intros), `work.ts` (FABU and Posbox cases and metrics), `experience.ts` (timeline), `strengths.ts`, `approach.ts` (working principles), `skills.ts` and the shared `types.ts`.
+- `src/data/` has the content: `profile.ts` (identity, years of experience, headline, contacts, education, languages), `sections.ts` (navigation order, section titles and intros), `work.ts` (FABU and Posbox cases), `experience.ts` (timeline), `projects.ts` (public code examples), `approach.ts` (working principles), `skills.ts` and the shared `types.ts`.
 - `src/components/` has one component per section plus `CaseStudy`, `FunnelVisual` and `PosVisual` (animated SVG diagrams), `SectionHeading`, `SectionEyebrow`, `ContactButton` (every LinkedIn, Telegram and GitHub link), `DateRange`, `Icon`, `LogoMark` and `ClientScripts` (the client script entry).
 - `src/utils/` has small shared helpers: `formatIndex` for the `01` style numbers and `withBase` for paths under `BASE_PATH`.
 - `src/scripts/main.ts` is the only eagerly loaded script (about 3 KB gzip): anchor navigation with focus management, header state, active section indicator, scroll progress, the popover menu, the animation pause toggle, spotlight cards, the local clock, the footer year and the diagram loop observer. On idle it loads two chunks, and if a chunk fails to load the page simply stays static:
-  - `motion.ts` (GSAP, ScrollTrigger, SplitText, Lenis): scroll reveals, split headings, count-ups, parallax, the experience timeline rail, diagram entrances, magnetic buttons, tilt and the proximity effect on the contact heading. It is never downloaded under `prefers-reduced-motion: reduce`.
+  - `motion.ts` (GSAP, ScrollTrigger, SplitText, Lenis): scroll reveals, split headings, parallax, the experience timeline rail, diagram entrances, magnetic buttons, tilt and the proximity effect on the contact heading. It is never downloaded under `prefers-reduced-motion: reduce`.
   - `aurora.ts`: the WebGL background of the hero.
-- `src/styles/global.css` defines the tokens (navy, teal, coral, type, easing) with Tailwind `@theme`, the CSS-only hero intro and counters, and the few component styles that read better as CSS. The SVG diagrams and the logo take their colours from these tokens through `fill-*`, `stroke-*` and `stop-*` utilities; only `theme-color`, the favicon, `brand/og.html` and the WebGL shader repeat the hex values. Buttons, chips and panels are `@utility` classes, and the other component styles sit in `@layer components`, so a utility class in the markup always wins over them.
+- `src/styles/global.css` defines the tokens (navy, teal, coral, type, easing) with Tailwind `@theme`, the CSS-only hero intro, and the few component styles that read better as CSS. The SVG diagrams and the logo take their colours from these tokens through `fill-*`, `stroke-*` and `stop-*` utilities; only `theme-color`, the favicon, `brand/og.html` and the WebGL shader repeat the hex values. Buttons, chips and panels are `@utility` classes, and the other component styles sit in `@layer components`, so a utility class in the markup always wins over them.
 - `src/assets/fonts/` has Unbounded and Manrope (variable woff2, latin, SIL OFL 1.1). The Astro Fonts API self-hosts them, preloads them and generates metric-matched fallbacks.
 - `brand/og.html` is the layout of the 1200×630 Open Graph image. `scripts/render-assets.mjs` fills its text from `src/data/profile.ts` (Node 24 runs the TypeScript module directly) and renders it and the favicons into `public/`.
 
 ## Motion and accessibility
 
-- The hero intro (word reveal, fades, count-up) is pure CSS, so the first screen does not wait for JavaScript and works without it.
+- The hero intro (word reveal and fades) is pure CSS, so the first screen does not wait for JavaScript and works without it.
 - Scroll motion runs inside `gsap.matchMedia()`. Elements that are already on screen when motion starts are never hidden, so deep links and restored scroll positions do not flash.
 - Lenis smooth scrolling runs only on devices with a fine pointer; touch devices keep native scrolling. Both respect `scroll-padding-top`, so anchors land below the fixed header.
 - `prefers-reduced-motion: reduce` turns off smooth scrolling, scroll animations, parallax, loops and the pointer effects, and the WebGL background draws one static frame.
@@ -52,7 +52,7 @@ npm run assets     # re-renders public/og.jpg and the PNG favicons with local Ch
 - The WebGL background starts on idle, compiles its shader asynchronously (`KHR_parallel_shader_compile`), skips devices without hardware acceleration (`failIfMajorPerformanceCaveat`), renders at half resolution and 30 fps, and pauses when off screen or in a background tab. A CSS gradient is the fallback.
 - The mobile menu is a native `popover`, so it opens without JavaScript. With JavaScript the rest of the page becomes `inert`, scrolling locks, and focus goes to the first link and back to the menu button on close.
 - The contact heading reacts to the pointer with text stroke, color and transforms only, so it never shifts layout.
-- Split text keeps the original sentence for screen readers (`aria: 'auto'`), metrics have a hidden full-sentence alternative, and decorative layers are `aria-hidden`.
+- Split text keeps the original sentence for screen readers (`aria: 'auto'`), the payment slider announces both amounts, and decorative layers are `aria-hidden`.
 
 ## Gotchas
 

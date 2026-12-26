@@ -25,8 +25,22 @@ export const skillGroups: SkillGroup[] = [
     items: ['TypeScript', 'JavaScript', 'HTML5', 'CSS3'],
   },
   {
-    title: 'State and data',
-    items: ['Pinia', 'Vuex', 'Redux', 'Redux Toolkit', 'RTK Query', 'NgRx', 'RxJS', 'REST APIs', 'WebSocket', 'WebRTC'],
+    title: 'State, data and APIs',
+    items: [
+      'Pinia',
+      'Vuex',
+      'Redux',
+      'Redux Toolkit',
+      'RTK Query',
+      'NgRx',
+      'RxJS',
+      'REST APIs',
+      'WebSocket',
+      'WebRTC',
+      'Socket.IO',
+      'Node.js',
+      'Express.js',
+    ],
   },
   {
     title: 'Styling and UI',
@@ -56,8 +70,8 @@ export const skillGroups: SkillGroup[] = [
     items: ['GTM', 'Amplitude', 'Userflow', 'Chart.js', 'ApexCharts'],
   },
   {
-    title: 'Also worked with',
-    items: ['Node.js', 'Express.js', 'Socket.IO'],
+    title: 'AI and automation',
+    items: ['Claude Cowork', 'Codex', 'MCP', 'Context7', 'Python', 'Jinja2', 'YAML', 'Playwright'],
   },
 ];
 
@@ -93,4 +107,8 @@ export const knowsAbout = [
   'Payment flows',
   'Conversion funnels',
   'POS systems',
+  'Real-time collaboration',
+  'AI automation',
+  'WebRTC',
+  'WebSocket',
 ];

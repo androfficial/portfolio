@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { findContact } from '../data/profile';
+import { samples } from '../data/projects';
+import { getSection } from '../data/sections';
+
+const section = getSection('projects');
+const github = findContact('github');
+---
+
+<section id={section.id} class="py-20 sm:py-28" aria-labelledby={section.titleId} tabindex="-1">
+  <div class="shell" id="strengths">
+    <SectionHeading section={section} />
+    <ul class="mt-14 divide-y divide-line-strong border-y border-line-strong">
+      {
+        samples.map((project) => (
+          <li class="grid gap-5 py-9 lg:grid-cols-12 lg:items-center lg:gap-8" data-reveal>
+            <div class="lg:col-span-4">
+              <h3 class="font-display text-xl font-medium tracking-tight sm:text-2xl">{project.name}</h3>
+              <p class="mt-2 text-sm font-semibold text-teal">{project.stack}</p>
+            </div>
+            <p class="max-w-prose leading-relaxed text-ink-muted lg:col-span-5">{project.feature}</p>
+            <div class="flex flex-wrap items-center gap-5 lg:col-span-3 lg:justify-end">
+              {project.demo && (
+                <a
+                  class="link-sweep inline-flex items-center gap-1 font-semibold"
+                  href={project.demo}
+                  aria-label={`Open ${project.name} demo`}
+                >
+                  Try it <Icon name="arrow-up-right" class="size-4" />
+                </a>
+              )}
+              <a
+                class="btn btn-ghost btn-compact"
+                href={`${github.href}/${project.repo}`}
+                aria-label={`View ${project.name} source code on GitHub`}
+              >
+                <span class="btn-label">
+                  <Icon name="github" class="size-4" />
+                  Source
+                </span>
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <a
+      href={`${github.href}?tab=repositories`}
+      class="link-sweep mt-8 inline-flex items-center gap-2 font-semibold text-teal"
+    >
+      All repositories on GitHub<Icon name="arrow-up-right" class="size-5" />
+    </a>
+  </div>
+</section>

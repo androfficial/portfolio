@@ -1,6 +1,6 @@
 import { formatIndex } from '../utils/format';
 
-export type SectionId = 'work' | 'strengths' | 'approach' | 'experience' | 'skills' | 'contact';
+export type SectionId = 'work' | 'projects' | 'approach' | 'experience' | 'skills' | 'contact';
 
 export interface Section {
   id: SectionId;
@@ -15,34 +15,37 @@ export const sections: Section[] = [
     id: 'work',
     label: 'Work',
     eyebrow: 'Selected work',
-    title: 'Two products, two very different kinds of complexity.',
+    title: 'Two ways to get checkout right.',
     intro:
-      'Both are commercial products with private code, so the visuals here are abstract diagrams of the product flows, not screenshots.',
+      'At FABU, a customer can pick up a subscription checkout after a payment fails. At Posbox, a cashier can recover a receipt during a sale. The diagrams illustrate these private products.',
   },
   {
-    id: 'strengths',
-    label: 'Strengths',
-    title: 'Where I add the most value.',
-    intro: 'Six things I do well, each backed by a real project from the last five years.',
+    id: 'projects',
+    label: 'Code',
+    title: 'Public projects.',
+    intro:
+      'Explore the source behind a bilingual AI chat, a meeting planner and two examples of handling live data in React.',
   },
   {
     id: 'approach',
     label: 'Approach',
-    title: 'How I work with product teams.',
-    intro: 'The frontend is where product decisions meet real users. These habits help me get that part right.',
+    title: 'How I work.',
+    intro:
+      'I use AI for personal automation and development. In product work, I focus on how people recover from errors and how teams measure changes.',
   },
   {
     id: 'experience',
     label: 'Experience',
     title: 'From agency projects to product platforms.',
     intro:
-      'Four teams since 2021: agency work, a collaboration platform, growth funnels and a mobile game, and now a POS platform.',
+      'I started at an agency in 2021. Since then, I’ve built collaboration tools, subscription flows and retail software.',
   },
   {
     id: 'skills',
     label: 'Skills',
-    title: 'Stack and tools.',
-    intro: 'Vue and React are my main tools. I have also built an internal admin portal in Angular.',
+    title: 'Tools behind the work.',
+    intro:
+      'I use React and Vue for most product interfaces. My Angular experience includes internal tools with role-based access.',
   },
   {
     id: 'contact',

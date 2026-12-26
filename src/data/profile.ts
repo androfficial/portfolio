@@ -1,4 +1,4 @@
-import type { Metric, Period } from './types';
+import type { Period } from './types';
 
 export interface ContactLink {
   id: 'linkedin' | 'telegram' | 'github';
@@ -24,44 +24,26 @@ export interface Language {
   level: string;
 }
 
-export interface HeadlinePart {
-  text: string;
-  tone?: 'teal' | 'coral';
-}
-
-const experienceYears = 5;
-const years = `${experienceYears}+`;
+const years = '5+';
+const role = 'Senior Frontend Engineer';
+const name = 'Andrii Nakonechnyi';
 
 export const profile = {
-  name: 'Andrii Nakonechnyi',
+  name,
   firstName: 'Andrii',
   lastName: 'Nakonechnyi',
-  role: 'Frontend Developer',
+  role,
   city: 'Kyiv',
   country: 'Ukraine',
   countryCode: 'UA',
   timeZone: 'Europe/Kyiv',
   years,
-  lead: `Frontend Developer with ${years} years of experience in production web apps. I build checkout and payment flows, marketing funnels, and POS and retail platforms.`,
-  stackLine: ['Vue', 'Nuxt', 'React', 'Next.js', 'Angular', 'TypeScript'],
-  metaTitle: 'Andrii Nakonechnyi · Frontend Developer',
-  metaDescription: `Frontend Developer in Kyiv, ${years} years in production: checkout and payment flows, quiz funnels, POS and retail platforms. Vue, Nuxt, React, Angular.`,
+  lead: `I’ve spent ${years} years building checkout flows, subscription products and real-time apps. I also use AI to automate document preparation and review.`,
+  stackLine: ['React', 'TypeScript', 'Vue', 'Nuxt', 'Remix', 'Angular'],
+  tagline: 'Payments, real-time collaboration and AI automation.',
+  metaTitle: `${name} · ${role}`,
+  metaDescription: `${role} in Kyiv with ${years} years of experience. Explore React and Vue projects, checkout flows, real-time apps and AI automation.`,
 } as const;
-
-export const experienceMetric: Metric = {
-  value: experienceYears,
-  prefix: '',
-  suffix: '+',
-  label: 'years building production web apps',
-  spoken: `More than ${experienceYears} years building production web apps`,
-};
-
-export const headline: HeadlinePart[] = [
-  { text: 'I turn complex business logic into' },
-  { text: 'clear,', tone: 'teal' },
-  { text: 'fast', tone: 'coral' },
-  { text: 'interfaces.' },
-];
 
 export const contacts: ContactLink[] = [
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/andrii-nkn/' },

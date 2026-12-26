@@ -1,6 +1,5 @@
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
-import { countUp } from './counters';
 import { isBelowFold } from './viewport';
 
 export function setupReveals() {
@@ -8,7 +7,6 @@ export function setupReveals() {
   revealSingles();
   revealHeadings();
   revealLines();
-  revealCounters();
 }
 
 function revealGroups() {
@@ -77,12 +75,5 @@ function revealLines() {
       ease: 'expo.inOut',
       scrollTrigger: { trigger: line, start: 'top 90%', once: true },
     });
-  }
-}
-
-function revealCounters() {
-  for (const counter of document.querySelectorAll<HTMLElement>('[data-count]')) {
-    if (!isBelowFold(counter)) continue;
-    countUp(counter, { scrollTrigger: { trigger: counter, start: 'top 92%', once: true } });
   }
 }

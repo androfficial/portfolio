@@ -1,0 +1,159 @@
+---
+const total = 1250;
+const cash = 500;
+---
+
+<figure class="payment-example mx-auto w-full max-w-[25rem]">
+  <div class="receipt relative bg-[#f2f7ff] px-6 pt-7 pb-9 text-navy sm:px-9 sm:pt-9">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="font-display text-base tracking-tight sm:text-lg">Split payment</h2>
+      <svg class="size-7" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <rect x="2" y="5" width="22" height="15" rx="3"></rect>
+        <path d="M2 10h22M7 15h4m6 9h4a5 5 0 0 0 5-5" stroke-linecap="round"></path>
+      </svg>
+    </div>
+    <div class="mt-5 flex items-center gap-5 border-y border-dashed border-navy/30 py-5">
+      <svg
+        class="size-16 shrink-0 -rotate-90 sm:size-20"
+        viewBox="0 0 80 80"
+        fill="none"
+        stroke-width="10"
+        aria-hidden="true"
+      >
+        <circle cx="40" cy="40" r="33" class="stroke-coral"></circle>
+        <circle
+          cx="40"
+          cy="40"
+          r="33"
+          class="stroke-teal-deep"
+          pathLength={total}
+          stroke-dasharray={`${cash} ${total}`}
+          data-cash-arc></circle>
+        <circle cx="40" cy="40" r="20" stroke="currentColor" stroke-width="5" stroke-dasharray="0.9 4.336" opacity="0.4"
+        ></circle>
+      </svg>
+      <div>
+        <p class="text-sm font-semibold">Sale total</p>
+        <p class="mt-1 font-display text-[clamp(1.375rem,5vw,2rem)] leading-tight tracking-tight">
+          ₴{total.toLocaleString('en-US')}
+        </p>
+      </div>
+    </div>
+    <div class="mt-5 flex justify-between gap-4 text-sm font-bold">
+      <div>
+        <label for="cash" class="flex items-center gap-2"
+          ><span class="size-2.5 rounded-full bg-teal-deep"></span>Cash</label
+        >
+        <p class="mt-1 text-2xl font-extrabold tabular-nums" data-cash>₴{cash}</p>
+      </div>
+      <div class="text-right">
+        <p class="flex items-center justify-end gap-2">Card<span class="size-2.5 rounded-full bg-coral"></span></p>
+        <p class="mt-1 text-2xl font-extrabold tabular-nums" data-card>₴{total - cash}</p>
+      </div>
+    </div>
+    <input
+      class="cash-slider mt-1 block h-11 w-full cursor-pointer appearance-none rounded-full"
+      type="range"
+      id="cash"
+      min="0"
+      max={total}
+      step="10"
+      value={cash}
+      style={`--share: ${(cash / total) * 100}%`}
+      aria-describedby="split-hint"
+      disabled
+    />
+    <p id="split-hint" class="text-center text-sm font-semibold text-navy-high" data-split-hint>
+      Example payment in Ukrainian hryvnias
+    </p>
+    <div class="barcode mt-6 h-6" aria-hidden="true"></div>
+  </div>
+  <figcaption class="mt-6 text-center text-sm text-ink-muted">Checkout example · No real payment</figcaption>
+</figure>
+
+<script>
+  const slider = document.querySelector<HTMLInputElement>('#cash');
+  const cash = document.querySelector<HTMLElement>('[data-cash]');
+  const card = document.querySelector<HTMLElement>('[data-card]');
+  const arc = document.querySelector<SVGCircleElement>('[data-cash-arc]');
+  const hint = document.querySelector<HTMLElement>('[data-split-hint]');
+
+  if (slider && cash && card && arc && hint) {
+    const total = Number(slider.max);
+    const format = new Intl.NumberFormat('en-US');
+    const update = () => {
+      const amount = slider.valueAsNumber;
+      const balance = total - amount;
+      cash.textContent = '₴' + format.format(amount);
+      card.textContent = '₴' + format.format(balance);
+      slider.style.setProperty('--share', `${(amount / total) * 100}%`);
+      arc.setAttribute('stroke-dasharray', `${amount} ${total}`);
+      slider.setAttribute('aria-valuetext', `${amount} UAH cash, ${balance} UAH by card`);
+    };
+    slider.addEventListener('input', update);
+    update();
+    slider.disabled = false;
+    hint.textContent = 'Move the slider to split the total';
+  }
+</script>
+
+<style>
+  .payment-example {
+    filter: drop-shadow(0 24px 26px #060c1a66);
+  }
+
+  .receipt {
+    border-radius: 16px 16px 0 0;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat,
+      conic-gradient(from 135deg at 50% 0, transparent 90deg, black 0) bottom / 18px 9px repeat-x;
+  }
+
+  .cash-slider {
+    background: linear-gradient(to right, var(--color-teal-deep) var(--share), var(--color-coral) var(--share)) center /
+      100% 8px no-repeat;
+  }
+
+  .cash-slider:focus-visible {
+    outline: 2px solid var(--color-navy);
+  }
+
+  .cash-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    background: white;
+    border: 6px solid var(--color-navy);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px #0a122442;
+  }
+
+  .cash-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: white;
+    border: 6px solid var(--color-navy);
+    border-radius: 50%;
+  }
+
+  .barcode {
+    background: repeating-linear-gradient(
+      90deg,
+      currentColor 0 2px,
+      transparent 2px 4px,
+      currentColor 4px 5px,
+      transparent 5px 7px,
+      currentColor 7px 11px,
+      transparent 11px 15px,
+      currentColor 15px 18px,
+      transparent 18px 19px,
+      currentColor 19px 20px,
+      transparent 20px 24px,
+      currentColor 24px 25px,
+      transparent 25px 29px,
+      currentColor 29px 34px,
+      transparent 34px 37px
+    );
+    opacity: 0.8;
+  }
+</style>

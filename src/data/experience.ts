@@ -28,7 +28,7 @@ export const roles: Role[] = [
       {
         name: 'Posbox',
         kind: 'POS and retail management platform',
-        text: 'Core modules for sales, fiscal operations, inventory, customer management and back-office workflows.',
+        text: 'I build checkout and receipt recovery, integrate payment methods and develop loyalty and inventory tools for retail teams.',
         caseId: 'posbox',
         stack: ['Vue.js', 'Nuxt.js', 'Pinia', 'Vuetify', 'SCSS'],
       },
@@ -43,14 +43,14 @@ export const roles: Role[] = [
       {
         name: 'FABU',
         kind: 'FemTech wellness app',
-        text: 'Modular quiz platform, fast funnel experiments and payment flows with Solidgate.',
+        text: 'I owned the quiz frontend, from personalized paths and A/B tests to Solidgate checkout and tracking.',
         caseId: 'fabu',
         stack: ['React', 'Remix', 'TypeScript', 'Tailwind CSS'],
       },
       {
         name: 'SuitsMe',
         kind: 'Mobile game',
-        text: 'An internal CMS that improved collaboration between product, content and development teams. Responsive web game interfaces with WebGL-based canvas rendering, smooth performance and consistent visuals across devices.',
+        text: 'I developed a CMS for content teams and integrated WebGL rendering into responsive game interfaces.',
         stack: ['Vue.js', 'TypeScript', 'Vuex', 'Vuetify', 'Tailwind CSS', 'Vite'],
       },
     ],
@@ -64,26 +64,26 @@ export const roles: Role[] = [
       {
         name: '4HUB',
         kind: 'Team collaboration platform',
-        text: 'Video calls, chat and real-time collaboration, so teams can work without third-party tools. File management with upload progress and activity monitoring that reduced upload errors and prevented data loss. Task scheduling, Kanban boards and analytics dashboards.',
+        text: 'I built video calls with WebRTC, chat with WebSocket and a file manager with upload progress and activity tracking. I also worked on Kanban boards, task scheduling and analytics.',
         stack: ['React', 'TypeScript', 'Redux', 'WebRTC', 'WebSocket', 'Chart.js', 'Jest'],
       },
       {
         name: 'TeamCollab',
         kind: 'Internal admin portal',
-        text: 'An admin panel for users, files and projects, with role-based access control, real-time data updates and user activity analytics.',
+        text: 'I built an Angular portal for managing users, files and projects, including role-based permissions and live activity reports.',
         stack: ['Angular', 'TypeScript', 'RxJS', 'NgRx', 'Angular Material'],
       },
     ],
   },
   {
-    company: 'Abz.agency',
+    company: 'abz.agency',
     title: 'Frontend Developer',
     location: 'Kyiv, Ukraine',
     period: { from: 'Aug 2021', to: 'Jul 2022' },
     projects: [
       {
         name: 'Agency projects',
-        text: 'Frontend architecture and standard state management across projects. Initiated component libraries and internal UI guidelines that cut development time for new projects. Built SPAs, server-rendered sites, admin panels, mobile apps and browser extensions, and improved load time, Lighthouse and PageSpeed scores.',
+        text: 'I joined the team full-time after a two-month internship. I built single-page apps, server-rendered sites, admin panels, mobile apps and browser extensions. I also helped teams share components and state management conventions.',
         stack: ['React', 'Vue.js', 'Angular', 'Next.js', 'TypeScript', 'Cypress'],
       },
     ],

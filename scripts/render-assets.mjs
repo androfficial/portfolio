@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
-import { headline, profile } from '../src/data/profile.ts';
+import { profile } from '../src/data/profile.ts';
 
 const projectRoot = new URL('../', import.meta.url);
 const fromRoot = (path) => new URL(path, projectRoot);
@@ -11,7 +11,7 @@ const ogText = {
   eyebrow: `Portfolio · ${profile.city}, ${profile.country}`,
   name: profile.name,
   role: `${profile.role} · ${profile.years} years in production`,
-  tagline: headline.map((part) => part.text).join(' '),
+  tagline: profile.tagline,
 };
 
 const favicons = [

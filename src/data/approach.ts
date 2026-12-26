@@ -6,26 +6,26 @@ export interface Principle {
 
 export const principles: Principle[] = [
   {
-    title: 'Edge cases are part of the feature',
-    text: 'Returns, recovery and fallbacks get the same care as the happy path.',
+    title: 'Automate the checks',
+    text: 'In a personal project, I use Claude Cowork to draft document revisions from a verified set of facts. I review the changes before approving the result.',
     practice:
-      'Posbox: returns, deferred receipts and receipt recovery. FABU: fallback scenarios and session recovery in payments.',
+      'A Python workflow turns YAML into PDFs with Jinja2 and Playwright. It checks text, links and page layout and shows me what changed.',
   },
   {
-    title: 'Measure, then iterate',
-    text: 'Small changes, clear hypotheses and tracking that shows what actually worked.',
+    title: 'Review AI-generated code',
+    text: 'I split independent development tasks across Codex agents and check library documentation with Context7 through MCP.',
     practice:
-      'FABU: A/B testing and systematic hypothesis validation with centralized tracking, about 15% higher conversion.',
+      'I review the combined diff and try the affected interactions in the browser, including keyboard navigation and small screens.',
   },
   {
-    title: 'Build tools for the whole team',
-    text: 'Good internal tools help product, content and development teams work better together.',
-    practice:
-      'SuitsMe: an internal CMS for product, content and development teams. Abz.agency: component libraries and UI guidelines.',
+    title: 'Design for interruptions',
+    text: 'Before building a payment flow, I map what the user can recover if a step fails.',
+    practice: 'At FABU, I added session recovery to checkout. At Posbox, I work on deferred receipts and returns.',
   },
   {
-    title: 'Keep the codebase easy to change',
-    text: 'Clear structure and shared conventions make every next feature cheaper.',
-    practice: 'Posbox: API request handling refactor, localization restructure and standard frontend workflows.',
+    title: 'Make experiments comparable',
+    text: 'A checkout change is hard to evaluate if each quiz variant records the same action differently.',
+    practice:
+      'For FABU, I moved event tracking into a shared layer so the team could compare paths from a campaign to checkout.',
   },
 ];
