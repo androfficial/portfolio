@@ -34,7 +34,11 @@ export function startMotion() {
       };
     },
   );
-  const refresh = () => ScrollTrigger.refresh();
-  document.fonts?.addEventListener('loadingdone', refresh);
-  new ResizeObserver(refresh).observe(document.body);
+  const refreshLayout = () => {
+    for (const trigger of ScrollTrigger.getAll()) trigger.refresh();
+    ScrollTrigger.update();
+  };
+  const refreshAfterResize = gsap.delayedCall(0.08, refreshLayout).pause();
+  document.fonts?.addEventListener('loadingdone', refreshLayout);
+  new ResizeObserver(() => refreshAfterResize.restart(true)).observe(document.body);
 }

@@ -261,6 +261,38 @@
     display: none;
   }
 
+  .accordion[open] > summary > svg {
+    rotate: 45deg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .accordion {
+      --accordion-duration: 380ms;
+      --accordion-ease: cubic-bezier(0.36, 0, 0.24, 1);
+    }
+
+    .accordion > summary > svg {
+      transition: rotate var(--accordion-duration) var(--accordion-ease);
+    }
+
+    .accordion::details-content {
+      display: grid;
+      grid-template-rows: minmax(0, 0fr);
+      align-items: start;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        grid-template-rows var(--accordion-duration) var(--accordion-ease),
+        opacity 230ms ease,
+        content-visibility var(--accordion-duration) allow-discrete;
+    }
+
+    .accordion[open]::details-content {
+      grid-template-rows: minmax(0, 1fr);
+      opacity: 1;
+    }
+  }
+
   .nav-link {
     position: relative;
     display: block;

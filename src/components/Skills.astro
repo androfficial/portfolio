@@ -11,10 +11,10 @@ import { skillGroups } from '../data/skills';
   aria-label="Background"
   tabindex="-1"
 >
-  <details class="group">
-    <summary class="flex min-h-16 items-center justify-between gap-4 font-bold hover:text-teal"
-      >Technical skills<Icon name="plus" class="size-5 text-teal transition-transform group-open:rotate-45" /></summary
-    >
+  <details class="accordion">
+    <summary class="flex min-h-16 items-center justify-between gap-4 font-bold hover:text-teal">
+      Technical skills<Icon name="plus" class="size-5 text-teal" />
+    </summary>
     <dl class="mb-7 grid gap-x-8 gap-y-5 text-base sm:grid-cols-2">
       {
         skillGroups.map((group) => (
@@ -28,13 +28,10 @@ import { skillGroups } from '../data/skills';
       }
     </dl>
   </details>
-  <details class="group">
-    <summary class="flex min-h-16 items-center justify-between gap-4 font-bold hover:text-teal"
-      >Education and languages<Icon
-        name="plus"
-        class="size-5 text-teal transition-transform group-open:rotate-45"
-      /></summary
-    >
+  <details class="accordion">
+    <summary class="flex min-h-16 items-center justify-between gap-4 font-bold hover:text-teal">
+      Education and languages<Icon name="plus" class="size-5 text-teal" />
+    </summary>
     <div class="mb-7 grid gap-5 text-base sm:grid-cols-[2fr_1fr]">
       <div>
         <h3 class="font-bold">{education.school}, {education.city}</h3>
