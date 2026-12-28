@@ -1,6 +1,6 @@
 # Andrii Nakonechnyi · Portfolio
 
-One-page portfolio of Andrii Nakonechnyi, Senior Frontend Engineer in Kyiv. Built with Astro 7, Tailwind CSS 4, GSAP and Lenis, deployed to GitHub Pages at [androfficial.github.io/portfolio](https://androfficial.github.io/portfolio/). The page makes no third-party requests.
+One-page portfolio of Andrii Nakonechnyi, AI Software Engineer in Kyiv. Built with Astro 7, Tailwind CSS 4, GSAP and Lenis, deployed to GitHub Pages at [androfficial.github.io/portfolio](https://androfficial.github.io/portfolio/). The page makes no third-party requests.
 
 ## Content rules
 

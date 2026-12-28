@@ -10,7 +10,7 @@ const toPath = (path) => fileURLToPath(fromRoot(path));
 const ogText = {
   eyebrow: `Portfolio · ${profile.city}, ${profile.country}`,
   name: profile.name,
-  role: `${profile.role} · ${profile.years} years in production`,
+  role: profile.role,
   tagline: profile.tagline,
 };
 

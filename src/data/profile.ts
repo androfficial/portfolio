@@ -25,7 +25,7 @@ export interface Language {
 }
 
 const years = '5+';
-const role = 'Senior Frontend Engineer';
+const role = 'AI Software Engineer';
 const name = 'Andrii Nakonechnyi';
 
 export const profile = {
@@ -38,12 +38,12 @@ export const profile = {
   countryCode: 'UA',
   timeZone: 'Europe/Kyiv',
   years,
-  cv: 'Andrii-Nakonechnyi-CV.pdf',
+  cv: 'Andrii_Nakonechnyi_AI_Software_Engineer_CV.pdf',
   lead: `I’ve spent ${years} years building checkout flows, subscriptions and real-time apps with React, Vue and TypeScript. At Checkbox Group, I build the tools cashiers use to split payments and recover interrupted sales.`,
   stackLine: ['React', 'TypeScript', 'Vue', 'Nuxt', 'Remix', 'Angular'],
   tagline: 'Payments, real-time collaboration and AI automation.',
   metaTitle: `${name} · ${role}`,
-  metaDescription: `${role} in Kyiv with ${years} years of experience. Explore React and Vue projects, checkout flows, real-time apps and AI automation.`,
+  metaDescription: `${role} in Kyiv with ${years} years of frontend experience. Explore React and Vue projects, checkout flows, real-time apps and AI automation.`,
 } as const;
 
 export const contacts: ContactLink[] = [

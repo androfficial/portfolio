@@ -46,7 +46,7 @@ import { withBase } from '../utils/url';
         <a
           href={withBase(profile.cv)}
           class="link-sweep inline-flex min-h-11 items-center gap-2 text-sm font-bold sm:text-base"
-          download
+          download={profile.cv}
         >
           <Icon name="download" class="size-4" />Download CV<span class="sr-only"> (PDF)</span>
         </a>
